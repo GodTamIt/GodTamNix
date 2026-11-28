@@ -21,7 +21,7 @@ stacks:
     model: kourier/DSV4-Flash-0731
     thinking: high
   lite:
-    model: piramyd/deepseek-v4.1-flash
+    model: openai-codex/gpt-6-luna
     thinking: xhigh
 prompt_mode: replace
 ---
