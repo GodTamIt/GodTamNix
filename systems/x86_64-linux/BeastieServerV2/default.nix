@@ -35,6 +35,8 @@ in {
     };
 
     services = {
+      ssh-agent = enabled;
+
       web = {
         nginx.enable = true;
         ddosProtection = true;

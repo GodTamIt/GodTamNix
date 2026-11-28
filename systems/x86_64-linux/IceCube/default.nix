@@ -34,6 +34,10 @@ in {
       printing = enabled;
     };
 
+    services = {
+      ssh-agent = enabled;
+    };
+
     virtualisation = {
       podman = enabled;
     };

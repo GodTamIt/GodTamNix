@@ -192,6 +192,12 @@ in {
           User = "godtamit";
           Port = 38888;
         };
+
+        # Cache a key in the agent after its first interactive unlock, so
+        # non-interactive ssh/git (e.g. coding agents in herdr) can use it.
+        "*" = {
+          AddKeysToAgent = "yes";
+        };
       };
     };
 
