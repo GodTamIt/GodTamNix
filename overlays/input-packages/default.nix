@@ -71,6 +71,7 @@ in {
     claude-code
     codex
     gemini-cli
+    herdr-app
     oh-my-opencode
     opencode
     pi

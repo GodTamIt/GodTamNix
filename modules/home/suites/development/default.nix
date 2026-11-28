@@ -146,6 +146,8 @@ in {
     };
 
     godtamnix = {
+      programs.graphical.apps.herdr = lib.mkDefault enabled;
+
       programs.terminal = {
         ai = mkIf cfg.aiEnable {
           agent-browser = lib.mkDefault enabled;
