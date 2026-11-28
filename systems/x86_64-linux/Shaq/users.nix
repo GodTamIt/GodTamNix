@@ -24,6 +24,10 @@
         ];
         shell = pkgs.fish;
 
+        # Keep user services (e.g. herdr-core terminals/agents) running after
+        # the last login session ends.
+        extraOptions.linger = true;
+
         authorizedKeys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPCb/cyVAr89lBJUzEH2gjiDTP+JZJGECxlwQU9cUEuJ godtamit@BeastieMacBookV2"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVma8utCSpsAs4XDWYESKGSs+Wc7PKtUspMUPaD36kn godtamit@IceCube"
