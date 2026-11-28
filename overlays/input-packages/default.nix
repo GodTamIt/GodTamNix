@@ -72,6 +72,7 @@ in {
     codex
     gemini-cli
     herdr-app
+    herdr-core
     oh-my-opencode
     opencode
     pi

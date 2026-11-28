@@ -146,14 +146,20 @@ in {
     };
 
     godtamnix = {
-      programs.graphical.apps.herdr = lib.mkDefault enabled;
-
       programs.terminal = {
-        ai = mkIf cfg.aiEnable {
-          agent-browser = lib.mkDefault enabled;
-          opencode = lib.mkDefault enabled;
-          rtk = lib.mkDefault enabled;
-        };
+        ai = lib.mkMerge [
+          {
+            herdr = {
+              enable = lib.mkDefault true;
+              app.enable = lib.mkDefault true;
+            };
+          }
+          (mkIf cfg.aiEnable {
+            agent-browser = lib.mkDefault enabled;
+            opencode = lib.mkDefault enabled;
+            rtk = lib.mkDefault enabled;
+          })
+        ];
 
         tools.rust = mkIf cfg.rustEnable enabled;
       };
