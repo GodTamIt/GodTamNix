@@ -199,13 +199,6 @@ in {
         launchers = {
           vicinae = enabled;
         };
-
-        tools = {
-          mangohud = {
-            enable = true;
-            enableSessionWide = true;
-          };
-        };
       };
     };
   };

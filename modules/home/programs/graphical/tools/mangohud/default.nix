@@ -11,10 +11,17 @@
 in {
   options.godtamnix.programs.graphical.tools.mangohud = {
     enable = mkEnableOption "mangohud";
-    enableSessionWide = mkBoolOpt true "Enable MangoHud for all applications";
+    enableSessionWide = mkBoolOpt false "Enable MangoHud for all applications";
+    enableForGames = mkBoolOpt true "Enable MangoHud for games started by a supporting launcher (Steam)";
   };
 
   config = mkIf cfg.enable {
+    # Read by the Steam wrapper in the NixOS gaming suite, which turns it into
+    # MANGOHUD=1 for Steam's process tree only.
+    home.sessionVariables = mkIf cfg.enableForGames {
+      GODTAMNIX_MANGOHUD_GAMES = "1";
+    };
+
     programs.mangohud = {
       enable = true;
       package = pkgs.mangohud;
