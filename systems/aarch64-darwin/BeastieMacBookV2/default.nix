@@ -39,6 +39,7 @@ in {
       bindings = {
         "fn - t" = "open -na kitty";
         "fn - b" = "open -a firefox";
+        "fn - x" = "open -a Herdr";
       };
     };
 

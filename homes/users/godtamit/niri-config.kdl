@@ -183,6 +183,7 @@ binds {
     Mod+O       { spawn "thunar"; }
     Mod+Y       { spawn "kitty" "-e" "fish" "-c" "y; exec fish"; }
     Mod+B       { spawn "firefox" "--new-window"; }
+    Mod+X       { spawn "herdr-app"; }
     // Lock the session with hyprlock.
     Mod+L       { spawn "hyprlock"; }
     Mod+Escape  { spawn "wlogout" "-p" "layer-shell"; }
