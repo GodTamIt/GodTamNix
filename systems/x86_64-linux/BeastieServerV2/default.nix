@@ -69,7 +69,6 @@ in {
       # server = "https://acme-staging-v02.api.letsencrypt.org/directory";
       dnsProvider = "cloudflare";
       environmentFile = config.sops.secrets.cloudflare_acme_credentials.path;
-      dnsPropagationCheck = true;
     };
   };
 

@@ -95,7 +95,7 @@ in {
 
       systemPackages = with pkgs; [
         libva-utils
-        nvtopPackages.nvidia
+        nvtop
       ];
     };
 
