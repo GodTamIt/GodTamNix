@@ -54,7 +54,7 @@ in {
       enable = true;
       masEnable = true;
 
-      casks = [];
+      casks = ["obs"];
       brews = [];
 
       # App Store apps — requires being signed in to the App Store before
