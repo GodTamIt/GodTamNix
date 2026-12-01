@@ -46,7 +46,6 @@ _: {
           "paneru"
           "rust-overlay"
           "serpantinum"
-          "ssh-to-age"
           "stylix"
         ];
       };
