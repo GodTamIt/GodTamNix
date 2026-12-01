@@ -8,11 +8,9 @@ _: {
       core = {
         description = "Core Nix ecosystem";
         inputs = [
-          "nix-cachyos-kernel"
           "nixpkgs"
           "nixpkgs-unstable"
           "nixpkgs-master"
-          "flake-compat"
           "flake-parts"
           "llm-agents"
         ];
@@ -34,10 +32,7 @@ _: {
           "disko"
           "home-manager"
           "lanzaboote"
-          "mac-app-util"
           "nix-darwin"
-          "nix-rosetta-builder"
-          "nixos-wsl"
           "sops-nix"
         ];
       };
@@ -45,16 +40,13 @@ _: {
       apps = {
         description = "applications & packages";
         inputs = [
-          "anyrun-nixos-options"
           "catppuccin"
-          "firefox-addons"
-          "hermes-agent"
-          "hypr-socket-watch"
           "llm-agents"
-          "nh"
-          "nix-flatpak"
           "nix-index-database"
+          "paneru"
           "rust-overlay"
+          "serpantinum"
+          "ssh-to-age"
           "stylix"
         ];
       };

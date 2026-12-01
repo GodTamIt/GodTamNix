@@ -50,68 +50,6 @@ in {
     programs = {
       graphical = {
         bars = {
-          noctalia = {
-            enable = false;
-            autostart = true;
-
-            settings = {
-              bar.default = {
-                background_opacity = 0.5;
-                center = ["active_window"];
-                start = ["Vicinae" "wallpaper" "workspaces" "clock" "weather"];
-                end = [
-                  "media"
-                  "notifications"
-                  "clipboard"
-                  "network"
-                  "bluetooth"
-                  "volume"
-                  "cpu"
-                  "ram"
-                  "battery"
-                  "control-center"
-                  "session"
-                ];
-                margin_ends = 9;
-                scale = 1.1;
-                widget_spacing = 16;
-              };
-
-              lockscreen.blurred_desktop = true;
-
-              shell = {
-                font_family = "Noto Sans";
-                settings_show_advanced = true;
-                telemetry_enabled = true;
-              };
-
-              theme = {
-                source = "community";
-                community_palette = "Catppuccin Lavender";
-                wallpaper_scheme = "m3-tonal-spot";
-              };
-
-              weather = {
-                address = "Jersey City, NJ, United States";
-                refresh_minutes = 10;
-                unit = "imperial";
-              };
-
-              widget = {
-                Vicinae = {
-                  type = "custom_button";
-                  command = "vicinae toggle";
-                  glyph = "search";
-                };
-                media = {
-                  art_size = 32.0;
-                  max_length = 120;
-                  title_scroll = "always";
-                };
-              };
-            };
-          };
-
           serpantinum = {
             enable = true;
             wallpapers = {

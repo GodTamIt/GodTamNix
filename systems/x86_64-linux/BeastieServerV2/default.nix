@@ -117,6 +117,7 @@ in {
   # Use catppuccin themed sddm
   catppuccin = {
     enable = true;
+    autoEnable = true;
     sddm = {
       enable = true;
       flavor = "mocha";
@@ -221,47 +222,6 @@ in {
     };
 
     udisks2 = enabled;
-
-    hermes-agent = {
-      enable = true;
-      addToSystemPackages = true;
-      environmentFiles = [config.sops.secrets."hermes-env".path];
-      environment = {
-        DISCORD_HOME_CHANNEL = "1515098112245497987";
-        DISCORD_HOME_CHANNEL_NAME = "events";
-        TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES = "false";
-      };
-      extraDependencyGroups = [
-        "anthropic"
-        "mcp"
-        "messaging"
-        "hindsight"
-      ];
-      settings = {
-        model = {
-          provider = "minimax";
-          default = "MiniMax-M3";
-        };
-        toolsets = ["all"];
-        memory = {
-          memory_enabled = true;
-          user_profile_enabled = true;
-          provider = "hindsight";
-        };
-        platforms = {
-          telegram = {
-            max_commands = 50;
-            priority_mode = "append";
-          };
-        };
-      };
-      mcpServers = {
-        alphavantage = {
-          url = "https://mcp.alphavantage.co/mcp?apikey=\${ALPHAVANTAGE_API_KEY}";
-          enabled = true;
-        };
-      };
-    };
 
     samba = {
       enable = true;

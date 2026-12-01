@@ -95,6 +95,7 @@ in {
   # Use catppuccin themed sddm
   catppuccin = {
     enable = true;
+    autoEnable = true;
     sddm = {
       enable = true;
       flavor = "mocha";

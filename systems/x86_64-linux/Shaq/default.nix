@@ -13,7 +13,6 @@ in {
     # Include the results of the hardware scan.
     ./disks.nix
     ./hardware.nix
-    ./hermes.nix
     ./sops.nix
     ./users.nix
   ];
@@ -167,53 +166,6 @@ in {
     };
 
     udisks2 = enabled;
-
-    hermes-agent = {
-      enable = true;
-      addToSystemPackages = true;
-      environmentFiles = [config.sops.secrets."hermes-env".path];
-      environment.GOOGLE_CHAT_HOME_CHANNEL = "spaces/AAQAqN3X80U";
-      # extraArgs = ["-vv"];
-      extraDependencyGroups = [
-        "anthropic"
-        "mcp"
-        "messaging"
-        "hindsight"
-      ];
-      extraPackages = [pkgs.nix];
-      settings = {
-        model = {
-          provider = "minimax";
-          default = "MiniMax-M3";
-        };
-        toolsets = ["all"];
-        memory = {
-          memory_enabled = true;
-          user_profile_enabled = true;
-          provider = "hindsight";
-        };
-      };
-      mcpServers = {
-        instagram = {
-          command = "nix";
-          args = [
-            "run"
-            "nixpkgs#uv"
-            "--"
-            "tool"
-            "run"
-            "--from"
-            "instamcp"
-            "instagram-mcp"
-          ];
-          env = {
-            INSTAGRAM_MCP_COOKIES = config.sops.secrets."instagram-cookies".path;
-            INSTAGRAM_MCP_IMPERSONATE = "firefox147";
-          };
-          enabled = true;
-        };
-      };
-    };
 
     xserver = {
       enable = true;

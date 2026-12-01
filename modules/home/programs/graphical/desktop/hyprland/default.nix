@@ -16,7 +16,7 @@ in {
       description = ''
         Command bound to $mainMod+L to lock the session. Defaults to hyprlock,
         which is then installed by this module. Set to another locker (e.g.
-        "noctalia msg session lock") on hosts that lock a different way; hyprlock
+        "loginctl lock-session") on hosts that lock a different way; hyprlock
         is not installed when this is changed away from the default.
       '';
     };

@@ -111,4 +111,4 @@ Nix flakes read the working tree, **but the recursive filesystem walks only see 
 
 ## Key dependencies
 
-`flake-parts` (orchestration), `home-manager` (user env), `nix-darwin` (macOS), `disko` (partitioning), `sops-nix` (secrets), `lanzaboote` (secure boot), `stylix` + `catppuccin` (theming), `hypr-socket-watch` (Hyprland IPC), `nix-flatpak`, `nix-index-database`.
+`flake-parts` (orchestration), `home-manager` (user env), `nix-darwin` (macOS), `disko` (partitioning), `sops-nix` (secrets), `lanzaboote` (secure boot), `stylix` + `catppuccin` (theming), `nix-index-database`.

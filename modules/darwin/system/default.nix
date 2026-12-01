@@ -42,8 +42,7 @@ in {
           minimize-to-application = true;
 
           # NOTE: persistent-apps REPLACES the dock contents; it doesn't append.
-          # Home-manager apps go via ~/Applications/Home Manager Apps (created
-          # by mac-app-util). Homebrew casks land in /Applications/<Name>.app
+          # Home-manager apps go via ~/Applications/Home Manager Apps. Homebrew casks land in /Applications/<Name>.app
           # only after the first rebuild that installs the cask, so those dock
           # entries will show a "?" until then.
           persistent-apps = let

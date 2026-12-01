@@ -77,8 +77,9 @@ in {
     lib.mkMerge [
       (lib.optionalAttrs (inputs ? catppuccin && inputs.catppuccin ? homeModules) {
         catppuccin = {
+          enable = true;
           # NOTE: Need some customization and merging of configuration files so cant just enable all
-          enable = false;
+          autoEnable = false;
 
           accent = "blue";
           flavor = "mocha";

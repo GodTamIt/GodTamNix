@@ -53,7 +53,6 @@ in
         {_module.args.lib = extendedLib;}
 
         inputs.catppuccin.homeModules.catppuccin
-        inputs.hypr-socket-watch.homeManagerModules.default
         inputs.nix-index-database.homeModules.nix-index
         inputs.sops-nix.homeManagerModules.sops
 

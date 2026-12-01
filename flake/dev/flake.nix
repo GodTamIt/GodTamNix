@@ -11,15 +11,7 @@
         disko.follows = "";
         lanzaboote.follows = "";
         nix-darwin.follows = "";
-        nix-rosetta-builder.follows = "";
-        nixos-wsl.follows = "";
-        anyrun-nixos-options.follows = "";
         catppuccin.follows = "";
-        firefox-addons.follows = "";
-        hypr-socket-watch.follows = "";
-        mac-app-util.follows = "";
-        nh.follows = "";
-        nix-flatpak.follows = "";
         nix-index-database.follows = "";
         stylix.follows = "";
       };
@@ -28,7 +20,6 @@
     nixpkgs.follows = "root/nixpkgs";
     nixpkgs-master.follows = "root/nixpkgs-master";
     nixpkgs-unstable.follows = "root/nixpkgs-unstable";
-    flake-compat.follows = "root/flake-compat";
 
     # keep-sorted start block=yes newline_separated=yes
     devshell = {
@@ -39,7 +30,7 @@
     git-hooks-nix = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "root/nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
+      inputs.flake-compat.follows = "";
     };
 
     treefmt-nix = {

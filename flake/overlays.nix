@@ -43,7 +43,6 @@
     (lib.attrValues dynamicOverlaysSet)
     ++ [
       godtamnixPackagesOverlay
-      inputs.nix-cachyos-kernel.overlays.default
     ];
 in {
   flake = {
@@ -52,9 +51,6 @@ in {
       // {
         default = godtamnixPackagesOverlay;
         godtamnix = godtamnixPackagesOverlay;
-
-        # Use the pinned version so the binary cache is available.
-        cachyos = inputs.nix-cachyos-kernel.overlays.pinned;
 
         rust = inputs.rust-overlay.overlays.default;
       };

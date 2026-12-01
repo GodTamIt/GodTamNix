@@ -25,15 +25,6 @@ in {
     };
 
   #          ╭──────────────────────────────────────────────────────────╮
-  #          │                 Firefox Addon repository                 │
-  #          ╰──────────────────────────────────────────────────────────╯
-  firefox-addons = import inputs.firefox-addons {
-    inherit (final) fetchurl;
-    inherit (final) lib;
-    inherit (final) stdenv;
-  };
-
-  #          ╭──────────────────────────────────────────────────────────╮
   #          │   From nixpkgs-unstable (faster updates but with cache)  │
   #          ╰──────────────────────────────────────────────────────────╯
   inherit
