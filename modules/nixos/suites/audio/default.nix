@@ -16,6 +16,7 @@ in {
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       easyeffects
+      pipewire.jack # provides pw-jack, to run JACK apps on PipeWire
       playerctl
       wireplumber
     ];
@@ -29,8 +30,6 @@ in {
 
         alsa.enable = true;
         alsa.support32Bit = true;
-
-        jack.enable = true;
 
         pulse.enable = true;
       };
