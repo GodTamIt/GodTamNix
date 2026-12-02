@@ -29,6 +29,7 @@ in {
 
       gaming = enabled;
       multimedia = enabled;
+      office = enabled;
 
       video = {
         enable = true;

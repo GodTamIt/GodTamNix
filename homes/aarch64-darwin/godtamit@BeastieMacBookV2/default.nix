@@ -24,6 +24,7 @@ in {
       };
 
       multimedia = enabled;
+      office = enabled;
     };
 
     theme = {
