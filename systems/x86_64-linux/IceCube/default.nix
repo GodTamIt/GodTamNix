@@ -32,6 +32,7 @@ in {
       fonts = enabled;
 
       printing = enabled;
+      shared-folder = enabled;
     };
 
     services = {

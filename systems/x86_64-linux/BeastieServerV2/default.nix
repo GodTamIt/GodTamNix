@@ -28,6 +28,7 @@ in {
     system = {
       fonts = enabled;
       printing = enabled;
+      shared-folder = enabled;
     };
 
     virtualisation = {
