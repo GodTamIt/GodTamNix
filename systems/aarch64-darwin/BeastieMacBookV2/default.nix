@@ -48,6 +48,7 @@ in {
     programs = {
       windscribe = enabled;
       affinity = enabled;
+      xcode = enabled;
     };
 
     tools.homebrew = {
