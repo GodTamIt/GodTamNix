@@ -21,7 +21,11 @@ in {
     dictionaries = lib.mkOption {
       type = lib.types.listOf lib.types.package;
       description = "List of dictionaries to install";
-      default = [
+      # Chromium on macOS uses the native system spellchecker, so hunspell
+      # dictionaries are useless there. Linking them into Brave's
+      # `~/Library/Application Support` is also blocked by macOS's app data
+      # protection, which aborts Home Manager activation.
+      default = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         pkgs.hunspellDictsChromium.en_US
       ];
     };
