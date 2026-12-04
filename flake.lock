@@ -587,11 +587,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796419569,
-        "narHash": "sha256-W5fchED8lb1qKlBc80xUs34YpW7mLoJHUJaZcpzKrGA=",
+        "lastModified": 1796424718,
+        "narHash": "sha256-oACgzbRaYs+MeGbKw0UE6t5hURgSjGIdGaPhqBp/zGM=",
         "owner": "NoFlexMedia",
         "repo": "noflex",
-        "rev": "786f9a0e7312700da3e93dafa78afbd41febbf62",
+        "rev": "ab607897640ed36006e7133df8dd629f41404fe3",
         "type": "github"
       },
       "original": {
