@@ -26,25 +26,6 @@ in {
     '';
 
     vhosts = {
-      jellyfin = {
-        enable = lib.mkEnableOption "Jellyfin reverse-proxy vhost";
-
-        domain = lib.mkOption {
-          type = lib.types.str;
-          default = "";
-          description = ''
-            Public hostname for Jellyfin.
-            Required when `enable = true`.
-          '';
-        };
-
-        upstream = lib.mkOption {
-          type = lib.types.str;
-          default = "http://127.0.0.1:8096";
-          description = "Jellyfin backend URL (no trailing slash).";
-        };
-      };
-
       nextcloud = {
         enable = lib.mkEnableOption "Nextcloud reverse-proxy vhost";
 
@@ -61,6 +42,25 @@ in {
           type = lib.types.str;
           default = "http://127.0.0.1:8087";
           description = "Nextcloud backend URL (no trailing slash).";
+        };
+      };
+
+      noflex = {
+        enable = lib.mkEnableOption "NoFlex reverse-proxy vhost";
+
+        domain = lib.mkOption {
+          type = lib.types.str;
+          default = "";
+          description = ''
+            Public hostname for NoFlex.
+            Required when `enable = true`.
+          '';
+        };
+
+        upstream = lib.mkOption {
+          type = lib.types.str;
+          default = "http://127.0.0.1:28793";
+          description = "NoFlex backend URL (no trailing slash).";
         };
       };
 
@@ -106,47 +106,6 @@ in {
       };
     }
 
-    # --- Jellyfin vhost -----------------------------------------------
-    (mkIf vhostsCfg.jellyfin.enable {
-      services.nginx.virtualHosts.${vhostsCfg.jellyfin.domain} = {
-        http2 = true;
-        enableACME = true;
-        forceSSL = true;
-
-        extraConfig =
-          ddosServerDirectives
-          + ''
-
-            client_max_body_size 1G;
-            add_header X-XSS-Protection          "1; mode=block" always;
-            add_header X-Content-Type-Options   "nosniff" always;
-            add_header Strict-Transport-Security "max-age=31536000" always;
-            add_header Content-Security-Policy "default-src https: data: blob: http://image.tmdb.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com/cv/js/sender/v1/cast_sender.js https://www.youtube.com blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'";
-
-            location = / {
-              return 302 https://$host/web/;
-            }
-          '';
-
-        locations."/" = {
-          proxyPass = vhostsCfg.jellyfin.upstream;
-          proxyWebsockets = false;
-          extraConfig = ''
-            proxy_buffering off;
-            proxy_set_header X-Forwarded-Protocol $scheme;
-          '';
-        };
-
-        locations."/socket" = {
-          proxyPass = vhostsCfg.jellyfin.upstream;
-          proxyWebsockets = true;
-          extraConfig = ''
-            proxy_set_header X-Forwarded-Protocol $scheme;
-          '';
-        };
-      };
-    })
-
     # --- Nextcloud vhost ----------------------------------------------
     (mkIf vhostsCfg.nextcloud.enable {
       services.nginx.virtualHosts.${vhostsCfg.nextcloud.domain} = {
@@ -188,6 +147,42 @@ in {
               return 301 $scheme://$host/remote.php/dav;
             '';
           };
+        };
+      };
+    })
+
+    # --- NoFlex vhost -------------------------------------------------
+    (mkIf vhostsCfg.noflex.enable {
+      services.nginx.virtualHosts.${vhostsCfg.noflex.domain} = {
+        http2 = true;
+        enableACME = true;
+        forceSSL = true;
+
+        # Streaming means large, long-lived responses: don't buffer or cap them.
+        extraConfig =
+          ddosServerDirectives
+          + ''
+
+            client_max_body_size 0;
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            add_header X-Content-Type-Options   "nosniff" always;
+          '';
+
+        locations."/" = {
+          proxyPass = vhostsCfg.noflex.upstream;
+          extraConfig = ''
+            proxy_buffering off;
+            proxy_read_timeout 1h;
+          '';
+        };
+
+        # GraphQL subscriptions (watch rooms, live admin gauges).
+        locations."/graphql/ws" = {
+          proxyPass = vhostsCfg.noflex.upstream;
+          proxyWebsockets = true;
+          extraConfig = ''
+            proxy_read_timeout 1h;
+          '';
         };
       };
     })

@@ -4,11 +4,17 @@
 {
   lib,
   config,
+  inputs,
+  pkgs,
   ...
 }: let
   inherit (lib.godtamnix) enabled;
+
+  chrisflixDomain = lib.godtamnix.decode "Y2hyaXNmbGl4LmdvZHRhbWl0LmNvbQ==";
 in {
   imports = [
+    inputs.noflex.nixosModules.default
+
     # Include the results of the hardware scan.
     ./disks.nix
     ./hardware.nix
@@ -43,9 +49,9 @@ in {
         ddosProtection = true;
 
         vhosts = {
-          jellyfin = {
+          noflex = {
             enable = true;
-            domain = lib.godtamnix.decode "Y2hyaXNmbGl4LmdvZHRhbWl0LmNvbQ==";
+            domain = chrisflixDomain;
           };
           nextcloud = {
             enable = true;
@@ -133,6 +139,11 @@ in {
     niri = enabled;
   };
 
+  # Canonical base for login callbacks; NoFlex ignores forwarded host headers.
+  systemd.services.noflex.environment.NOFLEX_PUBLIC_URL = "https://${chrisflixDomain}";
+  # Read the library shared with Plex/Samba.
+  users.users.noflex.extraGroups = ["media"];
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -177,26 +188,14 @@ in {
       };
     };
 
-    jellyfin = {
+    noflex = {
       enable = true;
-      openFirewall = true;
-      group = "media";
-
-      hardwareAcceleration = {
-        enable = true;
-        type = "vaapi";
-        device = "/dev/dri/renderD128";
-      };
-
-      transcoding = {
-        enableHardwareEncoding = true;
-        hardwareDecodingCodecs = {
-          av1 = true;
-          h264 = true;
-          hevc = true;
-          hevc10bit = true;
-        };
-      };
+      # The upstream flake has no overlay, so pkgs.noflex doesn't exist.
+      package = inputs.noflex.packages.${pkgs.stdenv.hostPlatform.system}.noflex;
+      # Only nginx talks to it; TLS terminates there.
+      bind = "127.0.0.1:28793";
+      hwaccel = "vaapi";
+      mediaPaths = ["/mnt/array/@media"];
     };
 
     openssh = {
