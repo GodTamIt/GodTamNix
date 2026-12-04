@@ -53,12 +53,11 @@
     # services.noflex.*; the package itself comes from packages.<system>.noflex.
     noflex = {
       url = "github:NoFlexMedia/noflex";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        # Only feeds the upstream Flutter dev shells; don't fetch a second nixpkgs.
-        nixpkgs-flutter.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-      };
+      # nixpkgs, rust-overlay and crane deliberately keep upstream's own pins:
+      # following ours changes the server derivation, so it would miss
+      # noflex.cachix.org and rebuild from source. nixpkgs-flutter only feeds
+      # upstream's Flutter dev shells, so it's safe to dedupe.
+      inputs.nixpkgs-flutter.follows = "nixpkgs";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
