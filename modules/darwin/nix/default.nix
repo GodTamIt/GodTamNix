@@ -24,5 +24,17 @@ in {
     #   /etc/nix/nix.custom.conf      (substituters, experimental-features, …)
     #   ~/.config/nix/nix.conf        (per-user overrides)
     nix.enable = false;
+
+    # Determinate's /etc/nix/nix.conf `!include`s nix.custom.conf, which is the
+    # sanctioned place for system-wide settings. Without these, llm-agents
+    # packages (codex, herdr, agent-browser, ...) build from source on macOS.
+    environment.etc."nix/nix.custom.conf" = {
+      # Installer-generated stub, so nix-darwin may take ownership of it.
+      knownSha256Hashes = ["3bd68ef979a42070a44f8d82c205cfd8e8cca425d91253ec2c10a88179bb34aa"];
+      text = ''
+        extra-substituters = https://cache.numtide.com
+        extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+      '';
+    };
   };
 }
