@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.godtamnix.programs.graphical.browsers.firefox;
@@ -137,7 +138,10 @@ in {
       enable = true;
       inherit (cfg) policies languagePacks;
 
-      configPath = "${config.xdg.configHome}/mozilla/firefox";
+      # Linux-only: on Darwin a non-default configPath makes the wrapper export
+      # MOZ_APP_DATA, moving Firefox away from its existing profiles in
+      # ~/Library/Application Support/Firefox.
+      configPath = lib.mkIf pkgs.stdenv.hostPlatform.isLinux "${config.xdg.configHome}/mozilla/firefox";
     };
   };
 }
