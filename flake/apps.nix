@@ -22,6 +22,7 @@ _: {
           "nixpkgs-master"
           "nixpkgs-unstable"
           "llm-agents"
+          "noflex"
           "rust-overlay"
         ];
       };
@@ -43,6 +44,7 @@ _: {
           "catppuccin"
           "llm-agents"
           "nix-index-database"
+          "noflex"
           "paneru"
           "rust-overlay"
           "serpantinum"
