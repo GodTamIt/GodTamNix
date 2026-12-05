@@ -38,6 +38,8 @@ in {
           brave = {
             enable = true;
           };
+
+          ladybird = enabled;
         };
       };
     };

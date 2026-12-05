@@ -127,6 +127,7 @@ in {
           };
 
           google-chrome = enabled;
+          ladybird = enabled;
         };
 
         desktop = {
