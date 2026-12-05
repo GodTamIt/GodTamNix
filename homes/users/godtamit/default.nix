@@ -148,6 +148,13 @@ in {
       settings = {
         push.autoSetupRemote = true;
 
+        # Sign commits and tags with the dedicated SSH signing key. The key
+        # pair must be present at ~/.ssh/id_gh_signing(.pub) on each machine.
+        gpg.format = "ssh";
+        user.signingkey = "~/.ssh/id_gh_signing.pub";
+        commit.gpgsign = true;
+        tag.gpgsign = true;
+
         alias = {
           kill-tree = "!f() { if git show-ref --verify --quiet refs/heads/\"$1\"; then git worktree remove -f \"$1\" && git branch -D \"$1\"; else echo \"Branch $1 not found\"; fi; }; f";
         };
