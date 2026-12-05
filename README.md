@@ -46,6 +46,35 @@ SOPS_AGE_KEY=$(systemd-ask-password | ssh-to-age -private-key -stdinpass -i ~/.s
 security find-generic-password -w -s 'SSH Key Passphrase' | ssh-to-age -private-key -stdinpass -i ~/.ssh/id_ed25519
 ```
 
+## SSH key migration
+
+For IceCube, generate a passphrase-protected key on the client. If either
+`~/.ssh/id_mldsa44_ed25519` or its `.pub` file exists, do not overwrite it.
+
+```bash
+ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa44_ed25519
+ssh-add ~/.ssh/id_mldsa44_ed25519
+ssh-add -T ~/.ssh/id_mldsa44_ed25519.pub
+```
+
+Add only the `.pub` contents to `godtamnix.users.<user>.authorizedKeys` in
+`systems/x86_64-linux/<host>/users.nix` for each destination host. Deploy
+these additive key changes first, retaining the old entries and leaving the
+policy disabled. Then test a fresh login without connection sharing:
+
+```bash
+ssh -S none -o IdentitiesOnly=yes -o PubkeyAcceptedAlgorithms=ssh-mldsa44-ed25519 -i ~/.ssh/id_mldsa44_ed25519 IceCube true
+```
+
+Once all users, devices, and admin recovery access are verified for a host,
+set `godtamnix.services.ssh-key-policy.enable = true;` on that host. Keep the
+current session open and console access available during the change; verify a
+new login before closing the old session.
+
+The policy allows plain user keys only. P-384 and P-521 are classical
+fallbacks, not post-quantum. This is not a key-exchange (KEX) policy or key
+revocation. Keep any old private key still needed for SOPS or Git.
+
 ## Development
 
 ```bash
