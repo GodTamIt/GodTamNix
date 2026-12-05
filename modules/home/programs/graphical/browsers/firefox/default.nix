@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.godtamnix.programs.graphical.browsers.firefox;
@@ -138,10 +137,11 @@ in {
       enable = true;
       inherit (cfg) policies languagePacks;
 
-      # Linux-only: on Darwin a non-default configPath makes the wrapper export
-      # MOZ_APP_DATA, moving Firefox away from its existing profiles in
-      # ~/Library/Application Support/Firefox.
-      configPath = lib.mkIf pkgs.stdenv.hostPlatform.isLinux "${config.xdg.configHome}/mozilla/firefox";
+      # Also used on Darwin (the wrapper exports MOZ_APP_DATA there): macOS App
+      # Data protection ties ~/Library/Application Support/Firefox to
+      # org.mozilla.firefox, so the ad-hoc-signed org.nixos.firefox build is
+      # denied access to it and reports the profile as missing.
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
     };
   };
 }
