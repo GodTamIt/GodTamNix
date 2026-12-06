@@ -11,8 +11,8 @@ permission:
   web_fetch: allow
 stacks:
   default:
-    model: piramyd/deepseek-v4.1-flash
-    thinking: high
+    model: openai-codex/gpt-6-luna
+    thinking: xhigh
   openai:
     model: openai-codex/gpt-6-luna
     thinking: xhigh
@@ -23,8 +23,8 @@ stacks:
     model: kourier/DSV4-Flash-0731
     thinking: high
   lite:
-    model: piramyd/deepseek-v4.1-flash
-    thinking: high
+    model: openai-codex/gpt-6-luna
+    thinking: xhigh
 prompt_mode: replace
 ---
 
