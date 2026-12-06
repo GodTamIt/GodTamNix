@@ -13,7 +13,7 @@ in {
 
     headed = mkOption {
       type = types.bool;
-      default = true;
+      default = false;
       description = "Whether to show the browser window during automation.";
     };
 
