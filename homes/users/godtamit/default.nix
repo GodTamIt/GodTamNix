@@ -79,6 +79,13 @@ in {
         fastfetch
         signal-desktop
         unzrip
+
+        # Claude Code status line (wired up in ./claude-settings.json)
+        (writeShellApplication {
+          name = "claude-statusline";
+          runtimeInputs = [coreutils git jq];
+          text = builtins.readFile ./claude-statusline.sh;
+        })
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         ferdium
