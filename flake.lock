@@ -584,14 +584,15 @@
         "nixpkgs-flutter": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay",
+        "sccache": "sccache"
       },
       "locked": {
-        "lastModified": 1796537247,
-        "narHash": "sha256-9VZjJDWUrMJJsW62ShuQDIgT9xQyVzc523Wa0XMmnlA=",
+        "lastModified": 1796616026,
+        "narHash": "sha256-+2Pmh6eJtxhnAt3CsyQA4iE3uCQnWZcEICEa/NMCtvg=",
         "owner": "NoFlexMedia",
         "repo": "noflex",
-        "rev": "072c8132905e18e125142e2b51de0bb25debbb34",
+        "rev": "c23f843e32756fcfc92727be98dc614d328e77e5",
         "type": "github"
       },
       "original": {
@@ -709,6 +710,32 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sccache": {
+      "inputs": {
+        "flake-utils": [
+          "noflex",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "noflex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796422773,
+        "narHash": "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=",
+        "owner": "mozilla",
+        "repo": "sccache",
+        "rev": "3d067ceb5b50bdfdc4a9f3151fea852965d8fe20",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mozilla",
+        "ref": "v0.21.0",
+        "repo": "sccache",
         "type": "github"
       }
     },
