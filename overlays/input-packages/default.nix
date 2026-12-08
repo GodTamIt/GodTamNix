@@ -58,6 +58,7 @@ in {
   inherit
     (inputs.llm-agents.packages.${final.stdenv.hostPlatform.system})
     agent-browser
+    antigravity-cli
     chatgpt
     claude-code
     codex

@@ -28,6 +28,11 @@ in {
       terminal.tmux = enabled;
 
       terminal.ai = {
+        antigravity = {
+          enable = true;
+          rules = ./antigravity-rules.md;
+        };
+
         opencode = {
           settings = builtins.fromJSON (builtins.readFile ./opencode.json);
           # ohMyOpenAgent = builtins.fromJSON (builtins.readFile ./oh-my-openagent.json);
