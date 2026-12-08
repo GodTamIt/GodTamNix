@@ -8,6 +8,14 @@
   ...
 }: let
   inherit (lib.godtamnix) enabled;
+
+  # Global instructions for a coding agent: the shared working style followed by
+  # that tool's model dispatch table.
+  agentRules = tool:
+    lib.concatMapStringsSep "\n" builtins.readFile [
+      ./agent-rules/common.md
+      (./agent-rules + "/${tool}.md")
+    ];
 in {
   godtamnix = {
     user = {
@@ -30,7 +38,7 @@ in {
       terminal.ai = {
         antigravity = {
           enable = true;
-          rules = ./antigravity-rules.md;
+          rules = pkgs.writeText "AGENTS.md" (agentRules "antigravity");
         };
 
         opencode = {
@@ -54,6 +62,7 @@ in {
 
   home = {
     file = {
+      ".codex/AGENTS.md".text = agentRules "codex";
       ".pi/agent/agent-roster.json".source = ./pi/agent-roster.json;
     };
 
@@ -104,6 +113,7 @@ in {
   programs = {
     claude-code = {
       enable = true;
+      context = agentRules "claude";
     };
 
     fish = {
