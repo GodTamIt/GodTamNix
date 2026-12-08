@@ -15,6 +15,26 @@
     limit_req zone=godtamnix_req burst=200 nodelay;
     limit_conn godtamnix_conn 75;
   '';
+
+  # NoFlex routes a client fetches in bulk: the web bundle (a cold load
+  # preloads 100+ JS/CSS chunks at once), artwork, photo thumbnails and map
+  # tiles, trickplay, and HLS segments. Each is behind NoFlex's own auth, and
+  # NoFlex throttles logins itself. Under HTTP/2, limit_conn counts every
+  # concurrent stream, so the shared per-IP limits refuse a single page load.
+  noflexBulkPaths = lib.concatStringsSep "|" [
+    "_app"
+    "images"
+    "avatars"
+    "title-art"
+    "discover/images"
+    "attributions"
+    "live-tv/channels"
+    "artwork-candidates"
+    "photos/(?:assets|shared|map)"
+    "trickplay"
+    "stream"
+    "optimized"
+  ];
 in {
   options.godtamnix.services.web = {
     nginx.enable = lib.mkEnableOption "nginx web server";
@@ -159,30 +179,46 @@ in {
         forceSSL = true;
 
         # Streaming means large, long-lived responses: don't buffer or cap them.
-        extraConfig =
-          ddosServerDirectives
-          + ''
+        # The DDoS limits sit on the locations, not here, so the bulk-asset
+        # location below can opt out (nginx has no `limit_req off`).
+        extraConfig = ''
+          client_max_body_size 0;
+          add_header Strict-Transport-Security "max-age=31536000" always;
+          add_header X-Content-Type-Options   "nosniff" always;
+        '';
 
-            client_max_body_size 0;
-            add_header Strict-Transport-Security "max-age=31536000" always;
-            add_header X-Content-Type-Options   "nosniff" always;
-          '';
+        locations = {
+          # GraphQL, auth callbacks, plugin APIs, the SPA shell and anything
+          # unknown (scanners probing /config, /secrets, ...) stay rate-limited.
+          "/" = {
+            proxyPass = vhostsCfg.noflex.upstream;
+            extraConfig =
+              ddosServerDirectives
+              + ''
+                proxy_buffering off;
+                proxy_read_timeout 1h;
+              '';
+          };
 
-        locations."/" = {
-          proxyPass = vhostsCfg.noflex.upstream;
-          extraConfig = ''
-            proxy_buffering off;
-            proxy_read_timeout 1h;
-          '';
-        };
+          # See `noflexBulkPaths`.
+          "~ ^/(?:${noflexBulkPaths})/" = {
+            proxyPass = vhostsCfg.noflex.upstream;
+            extraConfig = ''
+              proxy_buffering off;
+              proxy_read_timeout 1h;
+            '';
+          };
 
-        # GraphQL subscriptions (watch rooms, live admin gauges).
-        locations."/graphql/ws" = {
-          proxyPass = vhostsCfg.noflex.upstream;
-          proxyWebsockets = true;
-          extraConfig = ''
-            proxy_read_timeout 1h;
-          '';
+          # GraphQL subscriptions (watch rooms, live admin gauges).
+          "/graphql/ws" = {
+            proxyPass = vhostsCfg.noflex.upstream;
+            proxyWebsockets = true;
+            extraConfig =
+              ddosServerDirectives
+              + ''
+                proxy_read_timeout 1h;
+              '';
+          };
         };
       };
     })
