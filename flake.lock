@@ -588,11 +588,11 @@
         "sccache": "sccache"
       },
       "locked": {
-        "lastModified": 1796776527,
-        "narHash": "sha256-DDlFFvbnCRXXJ2XTexTFL/NssjQraoVLpTN4jsmtXEg=",
+        "lastModified": 1796826941,
+        "narHash": "sha256-+sjnGkPAKcUCUMRJafJftF/l+EM43UL1EtWsz9CBcDA=",
         "owner": "NoFlexMedia",
         "repo": "noflex",
-        "rev": "531fa921f0d7c95c386809589225eff8a8f29fa5",
+        "rev": "5afe7477e71c3d939091a22595fe4cd2b232e6f4",
         "type": "github"
       },
       "original": {
