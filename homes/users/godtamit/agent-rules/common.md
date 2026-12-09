@@ -33,3 +33,5 @@ inform the design, read it and do it yourself.
   including those in subdirectories.
 - Ask me before settling an important design decision.
 - Put scratch files in a task-named directory (`mktemp -d /tmp/<task>.XXXX`).
+- In git worktrees, give the branch and its directory the same name (branch
+  `fix-foo` lives in a directory named `fix-foo`).
