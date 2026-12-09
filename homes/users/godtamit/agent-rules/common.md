@@ -33,5 +33,11 @@ inform the design, read it and do it yourself.
   including those in subdirectories.
 - Ask me before settling an important design decision.
 - Put scratch files in a task-named directory (`mktemp -d /tmp/<task>.XXXX`).
-- In git worktrees, give the branch and its directory the same name (branch
-  `fix-foo` lives in a directory named `fix-foo`).
+- I keep repos as bare clones with worktrees by default: `~/src/<repo>/.bare`
+  is the bare repo, `~/src/<repo>/.git` is a file pointing
+  at it (`gitdir: <path>/.bare`), and each worktree is a sibling directory such as
+  `~/src/<repo>/main`. Work from a worktree, not the repo root.
+- Always create a new branch in a new worktree (`git worktree add -b <name>
+  <name>` from the repo root), never by switching branches inside an existing
+  worktree. Give the branch and its directory the same name (branch `fix-foo`
+  lives in a directory named `fix-foo`).
