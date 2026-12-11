@@ -1,0 +1,255 @@
+[general]
+mod_key = "Super"
+show_cheatsheet = false
+autostart = [
+  'hypridle -c "${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/hypridle.conf"',
+  'wl-paste -p -t text --watch clipman store -P --histpath="$HOME/.local/share/clipman-primary.json"',
+  "ferdium",
+  "signal-desktop",
+  "ytmdesktop",
+  "firefox",
+  "antigravity-ide",
+]
+
+[output.DP-5]
+mode = "3840x2160@144"
+position = [0, 0]
+scale = 1.3333333333333333
+vrr = "always"
+hdr = "auto"
+# Keep fullscreen Gamescope in the compositor path to avoid NVIDIA scanout flicker.
+direct_scanout = false
+workspaces = "dynamic"
+
+[output.DP-6]
+mode = "3840x2160@144"
+position = [2880, 0]
+scale = 1.3333333333333333
+vrr = "always"
+hdr = "auto"
+direct_scanout = false
+workspaces = "dynamic"
+
+[[workspace]]
+name = "dev"
+output = "DP-5"
+
+[[workspace]]
+name = "nix"
+output = "DP-5"
+
+[[workspace]]
+name = "chat"
+output = "DP-5"
+
+[[workspace]]
+name = "misc"
+output = "DP-5"
+
+[[workspace]]
+name = "browser"
+output = "DP-6"
+
+[[workspace]]
+name = "media"
+output = "DP-6"
+
+[[workspace]]
+name = "gaming"
+output = "DP-6"
+
+[appearance]
+border_width = 1
+corner_radius = 8
+prefer_no_csd = true
+
+[colors.border]
+focused = "#9742b5ee"
+unfocused = "#595959aa"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:1,1000"
+
+[overview]
+workspace_wallpaper = true
+
+[input.keyboard]
+layout = "us"
+numlock_toggle = true
+
+[input.cursor]
+size = 32
+
+[input.touchpad]
+natural_scroll = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+hover_raises = false
+
+[layout]
+mode = "scrolling"
+gap = 5
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = false
+
+[keybinds]
+"Mod+Return" = { action = "spawn antigravity-ide", repeat = false }
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+O" = { action = "spawn thunar", repeat = false }
+"Mod+Y" = { action = "spawn kitty -e fish -c 'y; exec fish'", repeat = false }
+"Mod+B" = { action = "spawn firefox --new-window", repeat = false }
+"Mod+X" = { action = "spawn herdr-app", repeat = false }
+"Mod+L" = { action = "spawn hyprlock", repeat = false }
+"Mod+Escape" = { action = "spawn wlogout -p layer-shell", repeat = false }
+"Mod+Space" = { action = "spawn vicinae toggle", repeat = false }
+"Mod+D" = { action = "spawn wofi --show drun --allow-images", repeat = false }
+"Mod+Shift+S" = { action = "spawn bemoji", repeat = false }
+"Mod+P" = { action = "spawn wofi-pass", repeat = false }
+
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "workspace-previous"
+"Mod+Down" = "workspace-next"
+"Mod+Alt+Left" = "output-focus-left"
+"Mod+Alt+Right" = "output-focus-right"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Alt+Left" = "column-move-to-output-left"
+"Mod+Ctrl+Alt+Right" = "column-move-to-output-right"
+
+"Mod+1" = "workspace-switch dev"
+"Mod+2" = "workspace-switch nix"
+"Mod+3" = "workspace-switch chat"
+"Mod+4" = "workspace-switch misc"
+"Mod+5" = "workspace-switch browser"
+"Mod+6" = "workspace-switch media"
+"Mod+7" = "workspace-switch gaming"
+"Mod+Shift+1" = "column-move-to-workspace dev"
+"Mod+Shift+2" = "column-move-to-workspace nix"
+"Mod+Shift+3" = "column-move-to-workspace chat"
+"Mod+Shift+4" = "column-move-to-workspace misc"
+"Mod+Shift+5" = "column-move-to-workspace browser"
+"Mod+Shift+6" = "column-move-to-workspace media"
+"Mod+Shift+7" = "column-move-to-workspace gaming"
+
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-from-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.10"
+"Mod+Equal" = "window-modify-primary-extent +0.10"
+"Mod+Shift+Slash" = { action = "cheatsheet-open", repeat = false }
+"Mod+I" = { action = "overview-toggle", repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+
+"Print" = { action = "spawn umbriel-screenshot output clipboard", repeat = false }
+"Ctrl+Print" = { action = "spawn umbriel-screenshot output save", repeat = false }
+"Mod+Print" = { action = "spawn umbriel-screenshot window clipboard", repeat = false }
+"Mod+Ctrl+Print" = { action = "spawn umbriel-screenshot window save", repeat = false }
+# Niri saved and copied the interactive region on both chords.
+"Mod+Shift+Print" = { action = "spawn umbriel-screenshot region save", repeat = false }
+"Mod+Shift+Ctrl+Print" = { action = "spawn umbriel-screenshot region save", repeat = false }
+
+[[window_rule]]
+match.is_focused = true
+opacity = 0.9
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.8
+
+[[window_rule]]
+match.app_id = [
+  "firefox$",
+  "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]",
+  "[Bb][Rr][Aa][Vv][Ee]",
+]
+match.is_focused = true
+opacity = 0.95
+
+[[window_rule]]
+match.app_id = [
+  "firefox$",
+  "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]",
+  "[Bb][Rr][Aa][Vv][Ee]",
+]
+match.is_focused = false
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = [
+  "[Vv][Ll][Cc]",
+  "[Ss][Ii][Gg][Nn][Aa][Ll]",
+  "^[Gg][Oo][Oo][Gg][Ll][Ee]-[Cc][Hh][Rr][Oo][Mm][Ee]$",
+  "^[Cc][Hh][Rr][Oo][Mm][Ii][Uu][Mm](-[Bb][Rr][Oo][Ww][Ss][Ee][Rr])?$",
+  "^[Bb][Ll][Ee][Nn][Dd][Ee][Rr]$",
+]
+opacity = 1.0
+
+[[window_rule]]
+match.title = ["^Open (File|Folder)$", "^Select (File|Folder)$"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = [
+  "^Picture-in-Picture$",
+  '^Extension: \(?Bitwarden Password Manager',
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "[Gg][Aa][Mm][Ee][Ss][Cc][Oo][Pp][Ee]"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = ["[Ff][Ee][Rr][Dd][Ii][Uu][Mm]", "[Ss][Ii][Gg][Nn][Aa][Ll]"]
+default_workspace = "chat"
+default_focused = false
+
+[[window_rule]]
+match.app_id = [
+  "[Yy][Oo][Uu][Tt][Uu][Bb][Ee].?[Mm][Uu][Ss][Ii][Cc]",
+  "[Yy][Tt][Mm][Dd][Ee][Ss][Kk][Tt][Oo][Pp]",
+]
+default_workspace = "media"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.at_startup = true
+default_workspace = "browser"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]"
+match.at_startup = true
+default_workspace = "dev"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Ss][Tt][Ee][Aa][Mm]"
+default_workspace = "gaming"
+default_focused = false
