@@ -11,8 +11,6 @@ autostart = [
 mode = "2560x1440@60"
 position = [0, 0]
 scale = 1
-vrr = "always"
-hdr = "on"
 # Keep fullscreen windows in the compositor path, matching niri's global
 # disable-direct-scanout.
 direct_scanout = false
