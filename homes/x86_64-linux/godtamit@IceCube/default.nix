@@ -8,11 +8,7 @@
 
   herdr = config.godtamnix.programs.terminal.ai.herdr;
 
-  umbrielScreenshot = pkgs.writeShellApplication {
-    name = "umbriel-screenshot";
-    runtimeInputs = with pkgs; [coreutils grim jq slurp umbriel wl-clipboard];
-    text = builtins.readFile ./umbriel-screenshot.sh;
-  };
+  umbriel = import ../../users/godtamit/umbriel.nix {inherit lib pkgs;} ./umbriel-host.toml;
 in {
   imports = [
     ../../users/godtamit
@@ -163,28 +159,7 @@ in {
       };
     };
 
-    hyprlock = {
-      enable = true;
-
-      settings = {
-        background = {
-          monitor = "";
-          color = "rgb(1e1e2e)";
-        };
-
-        input-field = {
-          monitor = "";
-          size = "250, 50";
-          halign = "center";
-          valign = "center";
-          outline_thickness = 3;
-          outer_color = "rgb(cba6f7)";
-          inner_color = "rgb(313244)";
-          font_color = "rgb(cdd6f4)";
-          fade_on_empty = false;
-        };
-      };
-    };
+    inherit (umbriel) hyprlock;
 
     wlogout = {
       enable = true;
@@ -238,20 +213,16 @@ in {
   };
 
   home = {
-    packages = with pkgs; [
-      audacity
-      bemoji
-      clipman
-      hypridle
-      # CUDA-enabled build (Cycles GPU rendering + OptiX), cached on cache.nixos-cuda.org
-      pkgsCuda.blender
-      onlyoffice-desktopeditors
-      thunar
-      umbrielScreenshot
-      wofi
-      wofi-pass
-      zoom-us
-    ];
+    packages =
+      umbriel.packages
+      ++ (with pkgs; [
+        audacity
+        # CUDA-enabled build (Cycles GPU rendering + OptiX), cached on cache.nixos-cuda.org
+        pkgsCuda.blender
+        onlyoffice-desktopeditors
+        thunar
+        zoom-us
+      ]);
 
     sessionVariables = {
       BROWSER = "firefox";
@@ -299,26 +270,8 @@ in {
               "${pkgs.herdr-app.src}/defaults/keys.json" > "$out"
           '';
         };
-        "umbriel/config.toml".source = ./umbriel.toml;
-        "umbriel/hypridle.conf".text = ''
-          general {
-            lock_cmd = pidof hyprlock || hyprlock
-            before_sleep_cmd = pidof hyprlock || hyprlock
-            after_sleep_cmd = umbriel msg dpms-on
-          }
-
-          listener {
-            timeout = 300
-            on-timeout = pidof hyprlock || hyprlock
-          }
-
-          listener {
-            timeout = 600
-            on-timeout = umbriel msg dpms-off
-            on-resume = umbriel msg dpms-on
-          }
-        '';
       }
+      // umbriel.configFiles
       # niri host-specific config (outputs, workspace pinning, mouse, autostart).
       # The generic config.kdl in the shared user config pulls this in via
       # `include "host.kdl"`. Gated so it only deploys when niri is enabled here.

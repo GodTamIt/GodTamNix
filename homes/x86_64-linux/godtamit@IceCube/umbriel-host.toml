@@ -1,0 +1,101 @@
+[general]
+autostart = [
+  "ferdium",
+  "signal-desktop",
+  "ytmdesktop",
+  "firefox",
+  "antigravity-ide",
+]
+
+[output."LG Electronics 27GN950 207NTQDFW364"]
+mode = "3840x2160@144"
+position = [0, 0]
+scale = 1.3333333333333333
+vrr = "always"
+hdr = "auto"
+# Keep fullscreen Gamescope in the compositor path to avoid NVIDIA scanout flicker.
+direct_scanout = false
+workspaces = "dynamic"
+
+[output."LG Electronics 27GN950 207NTZNFW341"]
+mode = "3840x2160@144"
+position = [2880, 0]
+scale = 1.3333333333333333
+vrr = "always"
+hdr = "auto"
+direct_scanout = false
+workspaces = "dynamic"
+
+[[workspace]]
+name = "dev"
+output = "LG Electronics 27GN950 207NTQDFW364"
+
+[[workspace]]
+name = "nix"
+output = "LG Electronics 27GN950 207NTQDFW364"
+
+[[workspace]]
+name = "chat"
+output = "LG Electronics 27GN950 207NTQDFW364"
+
+[[workspace]]
+name = "misc"
+output = "LG Electronics 27GN950 207NTQDFW364"
+
+[[workspace]]
+name = "browser"
+output = "LG Electronics 27GN950 207NTZNFW341"
+
+[[workspace]]
+name = "media"
+output = "LG Electronics 27GN950 207NTZNFW341"
+
+[[workspace]]
+name = "gaming"
+output = "LG Electronics 27GN950 207NTZNFW341"
+
+[keybinds]
+"Mod+1" = "workspace-switch dev"
+"Mod+2" = "workspace-switch nix"
+"Mod+3" = "workspace-switch chat"
+"Mod+4" = "workspace-switch misc"
+"Mod+5" = "workspace-switch browser"
+"Mod+6" = "workspace-switch media"
+"Mod+7" = "workspace-switch gaming"
+"Mod+Shift+1" = "column-move-to-workspace dev"
+"Mod+Shift+2" = "column-move-to-workspace nix"
+"Mod+Shift+3" = "column-move-to-workspace chat"
+"Mod+Shift+4" = "column-move-to-workspace misc"
+"Mod+Shift+5" = "column-move-to-workspace browser"
+"Mod+Shift+6" = "column-move-to-workspace media"
+"Mod+Shift+7" = "column-move-to-workspace gaming"
+
+[[window_rule]]
+match.app_id = ["[Ff][Ee][Rr][Dd][Ii][Uu][Mm]", "[Ss][Ii][Gg][Nn][Aa][Ll]"]
+default_workspace = "chat"
+default_focused = false
+
+[[window_rule]]
+match.app_id = [
+  "[Yy][Oo][Uu][Tt][Uu][Bb][Ee].?[Mm][Uu][Ss][Ii][Cc]",
+  "[Yy][Tt][Mm][Dd][Ee][Ss][Kk][Tt][Oo][Pp]",
+]
+default_workspace = "media"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.at_startup = true
+default_workspace = "browser"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]"
+match.at_startup = true
+default_workspace = "dev"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Ss][Tt][Ee][Aa][Mm]"
+default_workspace = "gaming"
+default_focused = false
