@@ -11,7 +11,7 @@ autostart = [
   "antigravity-ide",
 ]
 
-[output.DP-5]
+[output."LG Electronics 27GN950 207NTQDFW364"]
 mode = "3840x2160@144"
 position = [0, 0]
 scale = 1.3333333333333333
@@ -21,7 +21,7 @@ hdr = "auto"
 direct_scanout = false
 workspaces = "dynamic"
 
-[output.DP-6]
+[output."LG Electronics 27GN950 207NTZNFW341"]
 mode = "3840x2160@144"
 position = [2880, 0]
 scale = 1.3333333333333333
@@ -32,31 +32,31 @@ workspaces = "dynamic"
 
 [[workspace]]
 name = "dev"
-output = "DP-5"
+output = "LG Electronics 27GN950 207NTQDFW364"
 
 [[workspace]]
 name = "nix"
-output = "DP-5"
+output = "LG Electronics 27GN950 207NTQDFW364"
 
 [[workspace]]
 name = "chat"
-output = "DP-5"
+output = "LG Electronics 27GN950 207NTQDFW364"
 
 [[workspace]]
 name = "misc"
-output = "DP-5"
+output = "LG Electronics 27GN950 207NTQDFW364"
 
 [[workspace]]
 name = "browser"
-output = "DP-6"
+output = "LG Electronics 27GN950 207NTZNFW341"
 
 [[workspace]]
 name = "media"
-output = "DP-6"
+output = "LG Electronics 27GN950 207NTZNFW341"
 
 [[workspace]]
 name = "gaming"
-output = "DP-6"
+output = "LG Electronics 27GN950 207NTZNFW341"
 
 [appearance]
 border_width = 1
