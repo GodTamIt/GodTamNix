@@ -108,10 +108,6 @@ in {
   };
 
   programs = {
-    hyprland = {
-      enable = true;
-      xwayland.enable = true;
-    };
     niri = enabled;
     umbriel = enabled;
     fish = enabled;

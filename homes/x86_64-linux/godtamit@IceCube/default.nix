@@ -142,7 +142,6 @@ in {
 
         desktop = {
           wayland = enabled;
-          # hyprland = enabled;
           niri = enabled;
         };
 
@@ -326,67 +325,6 @@ in {
       // lib.optionalAttrs config.godtamnix.programs.graphical.desktop.niri.enable {
         "niri/host.kdl".source = ./niri-host.kdl;
       };
-  };
-
-  wayland.windowManager.hyprland = {
-    settings = {
-      device = [
-        {
-          name = "keyboard";
-          kb_layout = "us";
-        }
-        {
-          name = "mouse";
-          sensitivity = -0.5;
-        }
-      ];
-      exec-once = [
-        "[workspace 4 silent] ferdium"
-        "[workspace 4 silent] signal-desktop"
-        "[workspace 6 silent] ytmdesktop"
-        "[workspace 5 silent] firefox"
-        "[workspace 2 silent] antigravity-ide"
-      ];
-      monitorv2 = [
-        {
-          output = "desc:LG Electronics 27GN950 207NTQDFW364";
-          mode = "3840x2160@144";
-          position = "0x0";
-          scale = 1.33;
-          bitdepth = 10;
-          cm = "hdr";
-          supports_hdr = 1;
-          supports_wide_color = true;
-          sdr_max_luminance = 250;
-          max_luminance = 600;
-          vrr = 1;
-        }
-        {
-          output = "desc:LG Electronics 27GN950 207NTZNFW341";
-          mode = "3840x2160@144";
-          position = "auto";
-          scale = 1.33;
-          bitdepth = 10;
-          cm = "hdr";
-          supports_hdr = 1;
-          supports_wide_color = true;
-          sdr_max_luminance = 250;
-          max_luminance = 600;
-          vrr = 1;
-        }
-      ];
-
-      workspace = [
-        "1, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true, default:true"
-        "2, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
-        "3, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
-        "4, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
-        "5, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
-        "6, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
-        "7, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
-        "8, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
-      ];
-    };
   };
 
   home.stateVersion = "25.11";
