@@ -99,9 +99,12 @@ in {
       xwayland.enable = true;
     };
     niri = enabled;
+    umbriel = enabled;
     fish = enabled;
     zsh = enabled;
   };
+
+  security.pam.services.hyprlock = {};
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

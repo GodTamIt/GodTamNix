@@ -1,0 +1,99 @@
+[general]
+autostart = [
+  "signal-desktop",
+  "ferdium",
+  "ytmdesktop",
+  "firefox",
+  "antigravity-ide",
+]
+
+[output.HDMI-A-5]
+mode = "2560x1440@60"
+position = [0, 0]
+scale = 1
+vrr = "always"
+hdr = "on"
+# Keep fullscreen windows in the compositor path, matching niri's global
+# disable-direct-scanout.
+direct_scanout = false
+workspaces = "dynamic"
+
+[[workspace]]
+name = "dev"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "browser"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "media"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "chat"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "nix"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "term"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "gaming"
+output = "HDMI-A-5"
+
+[[workspace]]
+name = "misc"
+output = "HDMI-A-5"
+
+[keybinds]
+"Mod+1" = "workspace-switch dev"
+"Mod+2" = "workspace-switch browser"
+"Mod+3" = "workspace-switch media"
+"Mod+4" = "workspace-switch chat"
+"Mod+5" = "workspace-switch nix"
+"Mod+6" = "workspace-switch term"
+"Mod+7" = "workspace-switch gaming"
+"Mod+8" = "workspace-switch misc"
+"Mod+Shift+1" = "column-move-to-workspace dev"
+"Mod+Shift+2" = "column-move-to-workspace browser"
+"Mod+Shift+3" = "column-move-to-workspace media"
+"Mod+Shift+4" = "column-move-to-workspace chat"
+"Mod+Shift+5" = "column-move-to-workspace nix"
+"Mod+Shift+6" = "column-move-to-workspace term"
+"Mod+Shift+7" = "column-move-to-workspace gaming"
+"Mod+Shift+8" = "column-move-to-workspace misc"
+
+[[window_rule]]
+match.app_id = ["[Ff][Ee][Rr][Dd][Ii][Uu][Mm]", "[Ss][Ii][Gg][Nn][Aa][Ll]"]
+default_workspace = "chat"
+default_focused = false
+
+[[window_rule]]
+match.app_id = [
+  "[Yy][Oo][Uu][Tt][Uu][Bb][Ee].?[Mm][Uu][Ss][Ii][Cc]",
+  "[Yy][Tt][Mm][Dd][Ee][Ss][Kk][Tt][Oo][Pp]",
+]
+default_workspace = "media"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.at_startup = true
+default_workspace = "browser"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]"
+match.at_startup = true
+default_workspace = "dev"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "[Ss][Tt][Ee][Aa][Mm]"
+default_workspace = "gaming"
+default_focused = false

@@ -5,6 +5,8 @@
   ...
 }: let
   inherit (lib.godtamnix) enabled;
+
+  umbriel = import ../../users/godtamit/umbriel.nix {inherit lib pkgs;} ./umbriel-host.toml;
 in {
   imports = [
     ../../users/godtamit
@@ -90,6 +92,8 @@ in {
   };
 
   programs = {
+    inherit (umbriel) hyprlock;
+
     wlogout = {
       enable = true;
 
@@ -159,10 +163,12 @@ in {
   };
 
   home = {
-    packages = with pkgs; [
-      onlyoffice-desktopeditors
-      thunar
-    ];
+    packages =
+      umbriel.packages
+      ++ (with pkgs; [
+        onlyoffice-desktopeditors
+        thunar
+      ]);
 
     sessionVariables = {
       BROWSER = "firefox";
@@ -175,8 +181,10 @@ in {
       extraPortals = with pkgs; [
         xdg-desktop-portal-gtk
         xdg-desktop-portal-gnome
+        xdg-desktop-portal-umbriel
       ];
       config.common.default = "*";
+      config.umbriel.default = ["umbriel" "gtk"];
     };
 
     mimeApps = {
@@ -200,9 +208,11 @@ in {
     # niri host-specific config (outputs, workspace pinning, autostart).
     # The generic config.kdl in the shared user config pulls this in via
     # `include "host.kdl"`. Gated so it only deploys when niri is enabled here.
-    configFile = lib.optionalAttrs config.godtamnix.programs.graphical.desktop.niri.enable {
-      "niri/host.kdl".source = ./niri-host.kdl;
-    };
+    configFile =
+      umbriel.configFiles
+      // lib.optionalAttrs config.godtamnix.programs.graphical.desktop.niri.enable {
+        "niri/host.kdl".source = ./niri-host.kdl;
+      };
   };
 
   wayland.windowManager.hyprland = {
