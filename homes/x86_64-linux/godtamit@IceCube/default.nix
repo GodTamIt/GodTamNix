@@ -61,9 +61,11 @@ in {
         bars = {
           serpantinum = {
             enable = true;
+            # Serpantinum only keys by connector name, so these follow the NVIDIA 620
+            # numbering (left = DP-2, right = DP-3) and need updating if it changes again.
             wallpapers = {
-              DP-5 = "${pkgs.godtamnix.wallpapers}/share/wallpapers/cyberpunk-mclaren-0.png";
-              DP-6 = "${pkgs.godtamnix.wallpapers}/share/wallpapers/cyberpunk-mclaren-1.png";
+              DP-2 = "${pkgs.godtamnix.wallpapers}/share/wallpapers/cyberpunk-mclaren-0.png";
+              DP-3 = "${pkgs.godtamnix.wallpapers}/share/wallpapers/cyberpunk-mclaren-1.png";
             };
             settings = {
               wallpaperDir = "${pkgs.godtamnix.wallpapers}/share/wallpapers";
