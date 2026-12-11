@@ -293,6 +293,8 @@ in {
       {
         # Herdr's default macros rewrite these chords before apps can see them.
         "herdr-app/keys.json" = lib.mkIf (herdr.enable && herdr.app.enable) {
+          # Herdr seeds its own keys.json on first run, which blocks activation.
+          force = true;
           source = pkgs.runCommand "herdr-app-keys.json" {nativeBuildInputs = [pkgs.jq];} ''
             jq '.terminal += {"ctrl-backspace": "terminal", "ctrl-left": "terminal", "ctrl-right": "terminal"}' \
               "${pkgs.herdr-app.src}/defaults/keys.json" > "$out"
