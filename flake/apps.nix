@@ -21,8 +21,11 @@ _: {
         inputs = [
           "nixpkgs-master"
           "nixpkgs-unstable"
+          "claude-code-nix"
+          "codex-cli-nix"
           "llm-agents"
           "noflex"
+          "pi-nix"
           "rust-overlay"
         ];
       };

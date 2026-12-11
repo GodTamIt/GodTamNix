@@ -60,16 +60,17 @@ in {
     agent-browser
     antigravity-cli
     chatgpt
-    claude-code
-    codex
     gemini-cli
     herdr-app
     herdr-core
     oh-my-opencode
     opencode
-    pi
     rtk
     ;
+
+  inherit (inputs.claude-code-nix.packages.${final.stdenv.hostPlatform.system}) claude-code;
+  inherit (inputs.codex-cli-nix.packages.${final.stdenv.hostPlatform.system}) codex;
+  inherit (inputs.pi-nix.packages.${final.stdenv.hostPlatform.system}) pi;
 
   # Leave this until Antigravity IDE (likely upstream VSCode) adopts Electron 40+.
   # https://github.com/microsoft/vscode/issues/284464

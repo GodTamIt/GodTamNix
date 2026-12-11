@@ -89,6 +89,21 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
+    # Prebuilt codex release binaries, bumped hourly. Faster than llm-agents,
+    # which builds codex from Rust source. It only wraps a fetched binary, so
+    # following our nixpkgs costs nothing in cache hits.
+    claude-code-nix = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    pi-nix = {
+      url = "github:sadjow/pi-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
