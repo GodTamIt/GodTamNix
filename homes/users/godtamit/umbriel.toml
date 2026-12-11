@@ -111,7 +111,7 @@ opacity = 0.95
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.9
+opacity = 0.95
 
 [[window_rule]]
 match.app_id = [
@@ -129,7 +129,7 @@ match.app_id = [
   "[Bb][Rr][Aa][Vv][Ee]",
 ]
 match.is_focused = false
-opacity = 0.95
+opacity = 1.0
 
 [[window_rule]]
 match.app_id = [
