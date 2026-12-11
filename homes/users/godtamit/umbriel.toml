@@ -125,7 +125,7 @@ match.app_id = [
   "^blender$",
 ]
 match.is_focused = true
-opacity = 0.975
+opacity = 0.999
 
 [[window_rule]]
 match.app_id = [
@@ -139,7 +139,7 @@ match.app_id = [
   "^blender$",
 ]
 match.is_focused = false
-opacity = 0.95
+opacity = 0.995
 
 [[window_rule]]
 match.title = ["^Open (File|Folder)$", "^Select (File|Folder)$"]
