@@ -44,6 +44,7 @@ _: {
           "catppuccin"
           "llm-agents"
           "nix-index-database"
+          "nixarr"
           "noflex"
           "paneru"
           "rust-overlay"

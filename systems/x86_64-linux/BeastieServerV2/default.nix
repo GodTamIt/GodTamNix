@@ -18,6 +18,8 @@ in {
     # Include the results of the hardware scan.
     ./disks.nix
     ./hardware.nix
+    # TODO: re-enable once the VPN is set up
+    # ./media.nix
     ./sops.nix
     ./users.nix
   ];

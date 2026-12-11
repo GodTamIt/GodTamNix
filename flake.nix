@@ -59,6 +59,12 @@
       # upstream's Flutter dev shells, so it's safe to dedupe.
       inputs.nixpkgs-flutter.follows = "nixpkgs";
     };
+    # Sonarr/Radarr/Prowlarr/Recyclarr with declarative settings sync.
+    # nixosModules.default exposes nixarr.*.
+    nixarr = {
+      url = "github:nix-media-server/nixarr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs = {
