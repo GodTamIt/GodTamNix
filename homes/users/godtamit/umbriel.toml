@@ -107,31 +107,39 @@ center_underfull_strip = false
 
 [[window_rule]]
 match.is_focused = true
-opacity = 0.98
+opacity = 0.95
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.96
-
-[[window_rule]]
-match.app_id = ["firefox$", "antigravity", "brave"]
-match.is_focused = true
-opacity = 0.995
-
-[[window_rule]]
-match.app_id = ["firefox$", "antigravity", "brave"]
-match.is_focused = false
-opacity = 0.99
+opacity = 0.92
 
 [[window_rule]]
 match.app_id = [
+  "firefox$",
+  "antigravity",
+  "brave",
   "vlc",
   "signal",
   "^google-chrome$",
   "^chromium(-browser)?$",
   "^blender$",
 ]
-opacity = 0.995
+match.is_focused = true
+opacity = 0.975
+
+[[window_rule]]
+match.app_id = [
+  "firefox$",
+  "antigravity",
+  "brave",
+  "vlc",
+  "signal",
+  "^google-chrome$",
+  "^chromium(-browser)?$",
+  "^blender$",
+]
+match.is_focused = false
+opacity = 0.95
 
 [[window_rule]]
 match.title = ["^Open (File|Folder)$", "^Select (File|Folder)$"]
