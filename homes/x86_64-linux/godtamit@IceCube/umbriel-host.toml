@@ -13,7 +13,7 @@ position = [0, 0]
 scale = 1.3333333333333333
 vrr = "always"
 hdr = "on"
-sdr_white = 350
+sdr_white = 400
 # Keep fullscreen Gamescope in the compositor path to avoid NVIDIA scanout flicker.
 direct_scanout = false
 workspaces = "dynamic"
@@ -24,7 +24,7 @@ position = [2880, 0]
 scale = 1.3333333333333333
 vrr = "always"
 hdr = "on"
-sdr_white = 350
+sdr_white = 400
 direct_scanout = false
 workspaces = "dynamic"
 
