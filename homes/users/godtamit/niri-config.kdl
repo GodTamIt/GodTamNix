@@ -117,11 +117,11 @@ window-rule {
 
 window-rule {
     match is-active=true
-    opacity 0.95
+    opacity 0.9
 }
 window-rule {
     match is-active=false
-    opacity 0.9
+    opacity 0.8
 }
 
 // Certain programs need to be more opaque (functional)
@@ -130,13 +130,13 @@ window-rule {
     match app-id=r#"(?i)antigravity"# is-active=true
     match app-id=r#"(?i)brave"# is-active=true
     match app-id=r#"(?i)vlc"# is-active=true
-    opacity 1.0
+    opacity 0.95
 }
 window-rule {
     match app-id=r#"firefox$"# is-active=false
     match app-id=r#"(?i)antigravity"# is-active=false
     match app-id=r#"(?i)brave"# is-active=false
-    opacity 0.95
+    opacity 0.85
 }
 window-rule {
     match app-id=r#"(?i)vlc"#
