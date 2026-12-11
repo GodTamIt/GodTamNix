@@ -107,37 +107,29 @@ center_underfull_strip = false
 
 [[window_rule]]
 match.is_focused = true
-opacity = 0.95
+opacity = 0.98
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.95
+opacity = 0.96
 
 [[window_rule]]
-match.app_id = [
-  "firefox$",
-  "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]",
-  "[Bb][Rr][Aa][Vv][Ee]",
-]
+match.app_id = ["firefox$", "antigravity", "brave"]
 match.is_focused = true
-opacity = 1.0
+opacity = 0.99
 
 [[window_rule]]
-match.app_id = [
-  "firefox$",
-  "[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]",
-  "[Bb][Rr][Aa][Vv][Ee]",
-]
+match.app_id = ["firefox$", "antigravity", "brave"]
 match.is_focused = false
-opacity = 1.0
+opacity = 0.99
 
 [[window_rule]]
 match.app_id = [
-  "[Vv][Ll][Cc]",
-  "[Ss][Ii][Gg][Nn][Aa][Ll]",
-  "^[Gg][Oo][Oo][Gg][Ll][Ee]-[Cc][Hh][Rr][Oo][Mm][Ee]$",
-  "^[Cc][Hh][Rr][Oo][Mm][Ii][Uu][Mm](-[Bb][Rr][Oo][Ww][Ss][Ee][Rr])?$",
-  "^[Bb][Ll][Ee][Nn][Dd][Ee][Rr]$",
+  "vlc",
+  "signal",
+  "^google-chrome$",
+  "^chromium(-browser)?$",
+  "^blender$",
 ]
 opacity = 1.0
 
@@ -154,5 +146,5 @@ match.title = [
 default_floating = true
 
 [[window_rule]]
-match.app_id = "[Gg][Aa][Mm][Ee][Ss][Cc][Oo][Pp][Ee]"
+match.app_id = "gamescope"
 default_fullscreen = true
