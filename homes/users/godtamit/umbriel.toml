@@ -107,11 +107,11 @@ center_underfull_strip = false
 
 [[window_rule]]
 match.is_focused = true
-opacity = 0.95
+opacity = 0.99
 
 [[window_rule]]
 match.is_focused = false
-opacity = 0.92
+opacity = 0.975
 
 [[window_rule]]
 match.app_id = [
