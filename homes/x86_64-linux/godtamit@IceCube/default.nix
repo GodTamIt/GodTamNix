@@ -345,8 +345,7 @@ in {
       ];
       monitorv2 = [
         {
-          #output = "desc:207NTQDFW364";
-          output = "DP-5";
+          output = "desc:LG Electronics 27GN950 207NTQDFW364";
           mode = "3840x2160@144";
           position = "0x0";
           scale = 1.33;
@@ -359,8 +358,7 @@ in {
           vrr = 1;
         }
         {
-          #output = "desc:207NTZNFW341";
-          output = "DP-6";
+          output = "desc:LG Electronics 27GN950 207NTZNFW341";
           mode = "3840x2160@144";
           position = "auto";
           scale = 1.33;
@@ -375,14 +373,14 @@ in {
       ];
 
       workspace = [
-        "1, monitor:DP-5, persistent:true, default:true"
-        "2, monitor:DP-5, persistent:true"
-        "3, monitor:DP-5, persistent:true"
-        "4, monitor:DP-5, persistent:true"
-        "5, monitor:DP-6, persistent:true"
-        "6, monitor:DP-6, persistent:true"
-        "7, monitor:DP-6, persistent:true"
-        "8, monitor:DP-6, persistent:true"
+        "1, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true, default:true"
+        "2, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
+        "3, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
+        "4, monitor:desc:LG Electronics 27GN950 207NTQDFW364, persistent:true"
+        "5, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
+        "6, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
+        "7, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
+        "8, monitor:desc:LG Electronics 27GN950 207NTZNFW341, persistent:true"
       ];
     };
   };

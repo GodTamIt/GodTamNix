@@ -10,28 +10,29 @@
 // outputs/workspaces are IceCube's. (config.kdl's `include "host.kdl"` is a hard
 // requirement; niri errors if the included file is missing.)
 
-// Dual 4K@144 displays
-output "DP-5" {
+// Dual 4K@144 displays, matched by make/model/serial: the DRM connector names
+// changed (DP-5/DP-6 to DP-2/DP-3) with the NVIDIA 620 driver.
+output "LG Electronics 27GN950 207NTQDFW364" {
     mode "3840x2160@144"
     scale 1.33
     position x=0 y=0
     variable-refresh-rate
 }
 
-output "DP-6" {
+output "LG Electronics 27GN950 207NTZNFW341" {
     mode "3840x2160@144"
     scale 1.33
     variable-refresh-rate
 }
 
 // Persistent, named workspaces pinned to outputs.
-workspace "dev" { open-on-output "DP-5"; }
-workspace "nix" { open-on-output "DP-5"; }
-workspace "chat" { open-on-output "DP-5"; }
-workspace "misc" { open-on-output "DP-5"; }
-workspace "browser" { open-on-output "DP-6"; }
-workspace "media" { open-on-output "DP-6"; }
-workspace "gaming" { open-on-output "DP-6"; }
+workspace "dev" { open-on-output "LG Electronics 27GN950 207NTQDFW364"; }
+workspace "nix" { open-on-output "LG Electronics 27GN950 207NTQDFW364"; }
+workspace "chat" { open-on-output "LG Electronics 27GN950 207NTQDFW364"; }
+workspace "misc" { open-on-output "LG Electronics 27GN950 207NTQDFW364"; }
+workspace "browser" { open-on-output "LG Electronics 27GN950 207NTZNFW341"; }
+workspace "media" { open-on-output "LG Electronics 27GN950 207NTZNFW341"; }
+workspace "gaming" { open-on-output "LG Electronics 27GN950 207NTZNFW341"; }
 
 // Autostarted apps (Hyprland exec-once launched these with [workspace N silent];
 // the open-on-workspace window rules in config.kdl route them onto the right
