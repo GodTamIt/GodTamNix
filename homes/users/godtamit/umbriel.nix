@@ -36,11 +36,6 @@ in {
       }
 
       listener {
-        timeout = 300
-        on-timeout = pidof hyprlock || hyprlock
-      }
-
-      listener {
         timeout = 600
         on-timeout = umbriel msg dpms-off
         on-resume = umbriel msg dpms-on
