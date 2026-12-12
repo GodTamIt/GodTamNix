@@ -168,6 +168,7 @@ in {
         sonnet = modelLauncher "high" "" ''command claude --model claude-sonnet-5-5 --effort "$effort"'';
         sol = codexLauncher "gpt-6.2-sol" "xhigh" "ultra";
         astra = codexLauncher "gpt-6.3-astra" "high" "ultra persistent";
+        luna = codexLauncher "gpt-6-luna" "xhigh" "";
       };
 
       shellAbbrs = {
