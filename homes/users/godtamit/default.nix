@@ -150,6 +150,26 @@ in {
         fastfetch
       '';
 
+      functions = let
+        modelLauncher = defaultEffort: extraEfforts: launch: ''
+          set -l effort ${defaultEffort}
+          switch "$argv[1]"
+            case low medium high xhigh max ${extraEfforts}
+              set effort $argv[1]
+              set --erase argv[1]
+          end
+          ${launch} $argv
+        '';
+        codexLauncher = model: defaultEffort: extraEfforts:
+          modelLauncher defaultEffort extraEfforts
+          ''command codex --model ${model} -c "model_reasoning_effort=\"$effort\""'';
+      in {
+        opus = modelLauncher "high" "" ''command claude --model claude-opus-5-5 --effort "$effort"'';
+        sonnet = modelLauncher "high" "" ''command claude --model claude-sonnet-5-5 --effort "$effort"'';
+        sol = codexLauncher "gpt-6.2-sol" "xhigh" "ultra";
+        astra = codexLauncher "gpt-6.3-astra" "high" "ultra persistent";
+      };
+
       shellAbbrs = {
         ".." = "cd ..";
         "..." = "cd ../..";

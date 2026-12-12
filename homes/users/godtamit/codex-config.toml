@@ -1,5 +1,7 @@
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
+model_context_window = 750000
+model_auto_compact_token_limit = 420000
 
 # Keep usage data local; the status line below surfaces the same context and
 # rate-limit numbers Claude Code shows.
