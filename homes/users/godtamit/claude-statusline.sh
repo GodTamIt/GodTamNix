@@ -22,13 +22,14 @@ i_effort='󰓅'
 i_folder=''
 i_branch=''
 i_ctx='󰍛'
+i_cache='󰆼'
 i_five='󰔟'
 i_week='󰃭'
 i_reset='󰑓'
 i_cost='󰄔'
 
 # Unit-separator delimited, so that empty fields survive `read`.
-IFS=$'\x1f' read -r model effort dir used size pct cost five five_at week week_at < <(
+IFS=$'\x1f' read -r model effort dir used size pct cache cost five five_at week week_at < <(
     jq -r '
     def num: if . == null then "" else (floor | tostring) end;
     (.context_window // {}) as $c
@@ -44,6 +45,7 @@ IFS=$'\x1f' read -r model effort dir used size pct cost five five_at week week_a
         ($used | num),
         ($size | num),
         ($c.used_percentage // ($used * 100 / $size) | num),
+        (.prompt_cache.hit_ratio | if . == null then null else . * 100 end | num),
         (.cost.total_cost_usd // 0 | tostring),
         (.rate_limits.five_hour.used_percentage | num),
         (.rate_limits.five_hour.resets_at | num),
@@ -83,6 +85,11 @@ heat() {
     else
         printf '%s' "$green"
     fi
+}
+
+# A hit rate is good when high, so its colors run the other way.
+cool() {
+    heat $((100 - $1))
 }
 
 # bar <percent> <width>
@@ -128,9 +135,10 @@ if [[ -n $dir ]]; then
 fi
 printf '%s\n' "$row"
 
-# Row 2: context window, rate limits (subscribers only), API cost
+# Row 2: context window, prompt cache hit rate, rate limits (subscribers only), API cost
 row="${blue}${i_ctx}${reset} $(bar "$pct" 12) $(heat "$pct")${pct}%${reset}"
 row+=" ${text}$(tokens "$used")${dim}/$(tokens "$size")${reset}"
+[[ -n $cache ]] && row+="${sep}${blue}${i_cache} ${dim}cache $(cool "$cache")${cache}%${reset}"
 [[ -n $five ]] && row+="${sep}$(limit "$i_five" 5h "$five" "$five_at")"
 [[ -n $week ]] && row+="${sep}$(limit "$i_week" 7d "$week" "$week_at")"
 row+="${sep}${yellow}${i_cost} $(LC_ALL=C printf '$%.2f' "$cost")${reset}"

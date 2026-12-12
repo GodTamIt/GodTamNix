@@ -120,6 +120,12 @@ in {
           runtimeInputs = [coreutils git jq];
           text = builtins.readFile ./claude-statusline.sh;
         })
+
+        # Codex status line provider (wired up in ./codex-config.toml)
+        (writers.writePython3Bin "codex-statusline" {
+            flakeIgnore = ["E203" "E501"];
+          }
+          ./codex-statusline.py)
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         ferdium

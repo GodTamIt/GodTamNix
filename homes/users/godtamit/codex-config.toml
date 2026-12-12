@@ -17,6 +17,7 @@ trace_exporter = "none"
 metrics_exporter = "none"
 log_user_prompt = false
 
+# Built-in fallback for when the custom provider below is unavailable.
 [tui]
 status_line = [
   "model-with-reasoning",
@@ -27,8 +28,17 @@ status_line = [
   "git-branch",
 ]
 
+# Mirrors the Claude Code status line (see ./codex-statusline.py).
+[tui.status_line_provider]
+server = "statusline"
+tool = "statusline"
+
+[mcp_servers.statusline]
+command = "codex-statusline"
+
 [features]
 multi_agent_mode = true
+tui_extensions_statusline = true
 
 [features.multi_agent_v2]
 enabled = true
