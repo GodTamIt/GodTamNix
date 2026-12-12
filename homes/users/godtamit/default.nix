@@ -87,6 +87,24 @@ in {
       fi
     '';
 
+    # Codex rewrites its own config.toml (trusted projects, plugins, MCP servers),
+    # so merge the checked-in keys into the mutable file like Claude Code above.
+    activation.codexConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      config="$HOME/.codex/config.toml"
+      yq=${lib.getExe pkgs.yq-go}
+      if [[ -v DRY_RUN ]]; then
+        echo "Would merge ${./codex-config.toml} into $config"
+      else
+        mkdir -p "$(dirname "$config")"
+        [ -f "$config" ] || : > "$config"
+        tmp="$(mktemp "$config.XXXXXX")"
+        $yq -p toml -o toml eval-all 'select(fileIndex == 0) * select(fileIndex == 1)' \
+          "$config" ${./codex-config.toml} > "$tmp"
+        chmod 600 "$tmp"
+        mv -f "$tmp" "$config"
+      fi
+    '';
+
     packages = with pkgs;
       [
         discord

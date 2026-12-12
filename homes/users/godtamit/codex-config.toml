@@ -1,0 +1,23 @@
+# Keep usage data local; the status line below surfaces the same context and
+# rate-limit numbers Claude Code shows.
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+[otel]
+exporter = "none"
+trace_exporter = "none"
+metrics_exporter = "none"
+log_user_prompt = false
+
+[tui]
+status_line = [
+  "model-with-reasoning",
+  "context-remaining",
+  "used-tokens",
+  "five-hour-limit",
+  "weekly-limit",
+  "git-branch",
+]
