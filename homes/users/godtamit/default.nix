@@ -9,10 +9,12 @@
 }: let
   inherit (lib.godtamnix) enabled;
 
-  # Global instructions for a coding agent: the shared working style followed by
-  # that tool's model dispatch table.
+  formatAgentRules = sections:
+    "# Working style\n\n" + lib.concatMapStringsSep "\n" builtins.readFile sections;
+
   agentRules = tool:
-    lib.concatMapStringsSep "\n" builtins.readFile [
+    formatAgentRules [
+      ./agent-rules/delegation.md
       ./agent-rules/common.md
       (./agent-rules + "/${tool}.md")
     ];
@@ -62,7 +64,7 @@ in {
 
   home = {
     file = {
-      ".codex/AGENTS.md".text = agentRules "codex";
+      ".codex/AGENTS.md".text = formatAgentRules [./agent-rules/common.md];
       ".pi/agent/agent-roster.json".source = ./pi/agent-roster.json;
     };
 

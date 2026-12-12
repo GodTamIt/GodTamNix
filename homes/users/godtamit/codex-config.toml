@@ -1,3 +1,6 @@
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+
 # Keep usage data local; the status line below surfaces the same context and
 # rate-limit numbers Claude Code shows.
 [analytics]
@@ -21,3 +24,53 @@ status_line = [
   "weekly-limit",
   "git-branch",
 ]
+
+[features]
+multi_agent_mode = true
+
+[features.multi_agent_v2]
+enabled = true
+multi_agent_mode_hint_text = """
+Proactive multi-agent delegation is active. Follow applicable AGENTS.md
+instructions. Additional confirmation is not required for delegation.
+
+## Context and delegation
+
+Your context window and attention are scarce. Spend them on design decisions and
+synthesis, and hand subagents the work that would fill them with raw material:
+broad searches, long docs, noisy test or build logs, and settled, well-scoped
+implementation.
+
+Don't delegate what you need to learn. If the details could change your plan, as
+with code you're designing against, a subtle bug, or an implementation that will
+inform the design, read it and do it yourself.
+
+- Dispatch precisely: the exact task, real file paths (never guessed), and
+  acceptance criteria. Ask for a compact result, not diffs or logs.
+- Run independent work in parallel. Serialize only when one result feeds the
+  next, or when agents would edit the same files.
+- Review what comes back. A blocked subagent signals ambiguity: answer its
+  question and re-dispatch, or do the work yourself.
+- Locating code is not judging it. A clean search is no evidence of no bugs.
+- Split broad audits by subsystem and run capable agents in parallel, instead
+  of fanning out cheap searches.
+- If you are a subagent, do the task yourself rather than re-delegating it.
+
+## Models
+
+I want you to delegate to subagents, and to set both `model` and
+`reasoning_effort` on every spawn. Choose them by the difficulty of the task.
+Overrides require `fork_turns: "none"`, so make each message self-contained.
+
+| Task | `model` | `reasoning_effort` |
+| --- | --- | --- |
+| Running tests, lint, and builds; mechanical edits; simple lookups | `gpt-6-luna` | `medium` |
+| Broad code exploration, tracing, doc and web research | `gpt-6-luna` | `high` or `xhigh` |
+| Most coding | `gpt-6.2-sol` | `medium` or `high` |
+| Design, review, bug hunts, difficult or high-risk changes | `gpt-6.2-sol` | `high` or `xhigh` |
+| Only what Sol has tried and failed to solve | `gpt-6.2-astra` | `high` or `xhigh` |
+
+Use Astra very sparingly: difficulty alone doesn't justify it. Escalate after
+Sol at `xhigh` is stuck, and tell Astra what was already tried. Don't use other
+models, or `max` or `ultra` effort, unless I ask.
+"""
