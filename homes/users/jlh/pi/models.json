@@ -1,12 +1,228 @@
 {
   "providers": {
     "openai-codex": {
+      "models": [
+        {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "api": "openai-codex-responses",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 500000,
+          "maxTokens": 128000,
+          "compat": {
+            "supportsOpenAIGrammarTools": true,
+            "supportsAdditionalTools": true,
+            "supportsToolSearch": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoEffort": true
+          }
+        }
+      ],
       "modelOverrides": {
-        "gpt-6-astra": { "contextWindow": 1050000 },
-        "gpt-5.6-sol": { "contextWindow": 1050000 },
-        "gpt-5.6-terra": { "contextWindow": 1050000 },
-        "gpt-5.6-luna": { "contextWindow": 1050000 }
+        "gpt-6.2-sol": { "contextWindow": 500000 },
+        "gpt-6-luna": { "contextWindow": 400000 }
       }
+    },
+    "zro": {
+      "name": "Zro",
+      "baseUrl": "https://zro.moonmath.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$ZRO_API_KEY",
+      "models": [
+        {
+          "id": "glm-5.2",
+          "name": "GLM 5.2",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 524288,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 1.1,
+            "output": 4.0,
+            "cacheRead": 0.2,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM 5.3",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cacheRead": 0.26,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 0.15,
+            "output": 0.5,
+            "cacheRead": 0.03,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "deepseek-v4-flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 0.14,
+            "output": 0.28,
+            "cacheRead": 0.0028,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "kimi-k3",
+          "name": "Kimi K3",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 2.5,
+            "output": 12.0,
+            "cacheRead": 0.45,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "kourier": {
+      "name": "Kourier.sh",
+      "baseUrl": "https://api.kourier.sh/v1",
+      "api": "openai-completions",
+      "compat": {
+        "supportsDeveloperRole": false
+      },
+      "apiKey": "$KOURIER_API_KEY",
+      "models": [
+        {
+          "id": "DSV4-Flash-0731",
+          "name": "DeepSeek V4 Flash 0731",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 278528,
+          "maxTokens": 262144
+        }
+      ]
+    },
+    "piramyd": {
+      "name": "Piramyd",
+      "baseUrl": "https://api.piramyd.cloud/v1",
+      "api": "openai-completions",
+      "apiKey": "$PIRAMYD_API_KEY",
+      "compat": { "maxTokensField": "max_tokens" },
+      "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 393216
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM 5.3",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 943718
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 943718
+        },
+        {
+          "id": "qwen3.8-uncensored",
+          "name": "Qwen3.8 Uncensored",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1000000,
+          "maxTokens": 131072
+        }
+      ]
     }
   }
 }

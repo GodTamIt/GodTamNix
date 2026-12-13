@@ -1,18 +1,27 @@
 {
+  "extensions": ["-builtin:mcp"],
+  "compaction": {
+    "reserveTokens": 40000,
+    "keepRecentTokens": 40000
+  },
   "packages": [
     "npm:pi-agent-roster",
     "npm:@mrclrchtr/supi-ask-user",
     "npm:@ohgodtamit/pi-usage",
-    "npm:@xaccefy/pi-xtodo",
     "npm:@ohgodtamit/pi-agent-browser",
+    "npm:pi-file-links",
     "npm:pi-mcp-adapter",
-    "npm:pi-tps",
-    "npm:@tian.zuo/pi-web-search",
-    "npm:@charmland/pi-hyper-provider"
+    "npm:@ohgodtamit/pi-tps",
+    "npm:@tian.zuo/pi-web-search"
   ],
   "enabledModels": [
-    "openai-codex/gpt-5.6-sol",
-    "openai-codex/gpt-5.6-terra",
-    "openai-codex/gpt-5.6-luna"
+    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6-luna",
+    "piramyd/kimi-k3.1-pro",
+    "piramyd/glm-5.3-flash",
+    "piramyd/glm-5.3",
+    "piramyd/deepseek-v4.1-flash",
+    "piramyd/qwen3.8-uncensored"
   ]
 }
