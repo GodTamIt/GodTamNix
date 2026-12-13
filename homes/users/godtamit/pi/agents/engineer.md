@@ -29,7 +29,7 @@ stacks:
     allowed_thinking: [medium, high, xhigh]
   lite:
     model: openai-codex/gpt-6.2-sol
-    thinking: high
+    thinking: xhigh
     allowed_thinking: [medium, high, xhigh]
 prompt_mode: replace
 ---
