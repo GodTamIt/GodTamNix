@@ -1,4 +1,5 @@
 {
+  "radiusIntroShown": true,
   "extensions": ["-builtin:mcp"],
   "compaction": {
     "reserveTokens": 40000,
