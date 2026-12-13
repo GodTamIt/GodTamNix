@@ -50,6 +50,8 @@ For UI work, use the design skill and carry the agreed direction through the who
 - Write code and comments that don't read as machine-generated: a comment earns its place only for non-obvious _why_ (never to restate what the code plainly does), and everything matches the surrounding file's existing comment density, naming, voice.
 - Follow relevant guidelines (usually `AGENTS.md` > `CLAUDE.md`), including ones in subdirectories.
 
+Projects often provide their tools through Nix environments: if a command is missing, check for a `flake.nix` or `.envrc` and run it with `nix develop -c <cmd>`.
+
 Scratch files go in a task-named subdir (`mktemp -d /tmp/<task>.XXXX`), never loose in `/tmp`.
 
 Lead with the outcome or blocker. Summarize what changed or what you found, cite relevant paths and lines, and say what you verified. Flag remaining risks or decisions only when they matter. Skip the task recap and full diff.

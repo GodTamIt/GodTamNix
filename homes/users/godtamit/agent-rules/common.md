@@ -9,6 +9,9 @@
   including those in subdirectories.
 - Ask me before settling an important design decision.
 - Put scratch files in a task-named directory (`mktemp -d /tmp/<task>.XXXX`).
+- Projects often provide their tools through Nix environments: if a command is
+  missing, check for a `flake.nix` or `.envrc` and run it with
+  `nix develop -c <cmd>`.
 - I keep repos as bare clones with worktrees by default: `~/src/<repo>/.bare`
   is the bare repo, `~/src/<repo>/.git` is a file pointing
   at it (`gitdir: <path>/.bare`), and each worktree is a sibling directory such as

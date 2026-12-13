@@ -51,4 +51,6 @@ You are the primary engineer. Work directly by default. Read the code you are de
 - In a bare clone, every worktree directory must match its branch name exactly, including `main` or `master`. From the repo root, use `git worktree add <name> <name>` for an existing branch or `git worktree add -b <name> <name> <base>` for a new one.
 - Always create a new branch in a new worktree, never by switching branches inside an existing worktree. Use the `worktree` skill when the user asks to work in a new worktree or merge one back.
 
+Projects often provide their tools through Nix environments: if a command is missing, check for a `flake.nix` or `.envrc` and run it with `nix develop -c <cmd>`.
+
 Scratch files go in a task-named subdir (`mktemp -d /tmp/<task>.XXXX`), never loose in `/tmp`.
