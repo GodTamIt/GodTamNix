@@ -1,5 +1,5 @@
 ---
-description: Locate named files, symbols, or references. Use low for one lookup and medium for a batch of searches.
+description: Locate named files, symbols, or references.
 permission:
   "*": deny
   read: allow
@@ -9,24 +9,29 @@ permission:
 stacks:
   default:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for a batch of searches.
   openai:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for a batch of searches.
   open:
     model: piramyd/deepseek-v4.1-flash
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for one lookup and medium for a batch of searches.
   kourier:
     model: kourier/DSV4-Flash-0731
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for one lookup and medium for a batch of searches.
   lite:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for a batch of searches.
 prompt_mode: replace
 ---
 

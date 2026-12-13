@@ -1,5 +1,5 @@
 ---
-description: Critique a plan or change without editing it. Use medium for straightforward checks, high for complex changes, and xhigh where available for the toughest cross-cutting risks.
+description: Critique a plan or change without editing it.
 permission:
   "*": deny
   read: allow
@@ -13,22 +13,27 @@ stacks:
     model: openai-codex/gpt-6.3-astra
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward checks, high for complex changes, and xhigh for the toughest cross-cutting risks.
   openai:
     model: openai-codex/gpt-6.2-sol
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward checks, high for complex changes, and xhigh for the toughest cross-cutting risks.
   open:
     model: piramyd/kimi-k3.1-pro
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward checks, high for complex changes, and xhigh for the toughest cross-cutting risks.
   kourier:
     model: kourier/DSV4-Flash-0731
     thinking: high
     allowed_thinking: [medium, high]
+    thinking_guidance: Use medium for straightforward checks and high for complex changes or cross-cutting risks.
   lite:
     model: openai-codex/gpt-6.2-sol
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward checks, high for complex changes, and xhigh for the toughest cross-cutting risks.
 prompt_mode: replace
 ---
 

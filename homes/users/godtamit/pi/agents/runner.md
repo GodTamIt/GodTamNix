@@ -1,5 +1,5 @@
 ---
-description: Execute exact verification commands and report output. Use low for a single check and medium for long logs or multiple checks.
+description: Execute exact verification commands and report output.
 permission:
   "*": deny
   bash: allow
@@ -7,23 +7,28 @@ stacks:
   default:
     model: openai-codex/gpt-6-luna
     thinking: medium
-    allowed_thinking: [low, medium]
+    allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for a single check, high for multiple checks, and xhigh for long logs.
   openai:
     model: openai-codex/gpt-6-luna
     thinking: medium
-    allowed_thinking: [low, medium]
+    allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for a single check, high for multiple checks, and xhigh for long logs.
   open:
     model: piramyd/deepseek-v4.1-flash
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for a single check and medium for multiple checks or long logs.
   kourier:
     model: kourier/DSV4-Flash-0731
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for a single check and medium for multiple checks or long logs.
   lite:
     model: openai-codex/gpt-6-luna
     thinking: medium
-    allowed_thinking: [low, medium]
+    allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for a single check, high for multiple checks, and xhigh for long logs.
 prompt_mode: replace
 ---
 

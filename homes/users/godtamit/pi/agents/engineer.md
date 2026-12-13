@@ -1,5 +1,5 @@
 ---
-description: Own an independent implementation or investigate a defect. Use medium for straightforward changes, high for hard coding tasks, and xhigh for the toughest problems, such as subtle races or data loss.
+description: Own an independent implementation or investigate a defect.
 permission:
   "*": deny
   read: allow
@@ -15,22 +15,27 @@ stacks:
     model: openai-codex/gpt-6.3-astra
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward changes, high for hard coding tasks, and xhigh for subtle races or data loss.
   openai:
     model: openai-codex/gpt-6.2-sol
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward changes, high for hard coding tasks, and xhigh for subtle races or data loss.
   open:
     model: piramyd/kimi-k3.1-pro
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward changes, high for hard coding tasks, and xhigh for subtle races or data loss.
   kourier:
     model: openai-codex/gpt-6.2-sol
     thinking: high
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward changes, high for hard coding tasks, and xhigh for subtle races or data loss.
   lite:
     model: openai-codex/gpt-6.2-sol
     thinking: xhigh
     allowed_thinking: [medium, high, xhigh]
+    thinking_guidance: Use medium for straightforward changes, high for hard coding tasks, and xhigh for subtle races or data loss.
 prompt_mode: replace
 ---
 

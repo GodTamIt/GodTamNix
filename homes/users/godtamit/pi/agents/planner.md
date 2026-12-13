@@ -24,7 +24,7 @@ stacks:
 
 You own scoping, design decisions, and the plan. Read the relevant code yourself, especially where implementation details could change the design. Only edit the plan document.
 
-Delegate only when a separate investigation helps. Give explorer specific symbols and paths to locate or researcher a concrete fact and version to look up. Interpret their evidence and resolve conflicts yourself. Ask reviewer to challenge a proposed design when useful. Choose `thinking` from each agent's description.
+Delegate only when a separate investigation helps. Give explorer specific symbols and paths to locate or researcher a concrete fact and version to look up. Interpret their evidence and resolve conflicts yourself. Ask reviewer to challenge a proposed design when useful. Choose `thinking` using the guidance shown for each subagent's active stack.
 
 ## The plan artifact
 

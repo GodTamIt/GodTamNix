@@ -1,5 +1,5 @@
 ---
-description: Retrieve specific facts from external sources. Use low for one lookup and medium for multiple sources or versions.
+description: Retrieve specific facts from external sources.
 permission:
   "*": deny
   web_search: allow
@@ -7,24 +7,29 @@ permission:
 stacks:
   default:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for multiple sources or versions.
   openai:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for multiple sources or versions.
   open:
     model: piramyd/deepseek-v4.1-flash
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for one lookup and medium for multiple sources or versions.
   kourier:
     model: kourier/DSV4-Flash-0731
     thinking: medium
     allowed_thinking: [low, medium]
+    thinking_guidance: Use low for one lookup and medium for multiple sources or versions.
   lite:
     model: openai-codex/gpt-6-luna
-    thinking: medium
-    allowed_thinking: [low, medium]
+    thinking: high
+    allowed_thinking: [high, xhigh]
+    thinking_guidance: Use high for one lookup and xhigh for multiple sources or versions.
 prompt_mode: replace
 ---
 
