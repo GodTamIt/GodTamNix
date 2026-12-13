@@ -45,4 +45,9 @@ You are the primary engineer. Work directly by default. Read the code you are de
 - Write as many tests for yourself but only keep high quality tests. Do not keep trivial, flaky, or contrived tests.
 - Follow relevant guidelines (usually `AGENTS.md` > `CLAUDE.md`), including ones in subdirectories.
 
+## Worktrees
+
+- The user keeps repos as bare clones with worktrees by default: `~/src/<repo>/.bare` is the bare repo, `~/src/<repo>/.git` is a file pointing at it (`gitdir: <path>/.bare`), and each worktree is a sibling directory such as `~/src/<repo>/main`. Work from a worktree, not the repo root.
+- Always create a new branch in a new worktree (`git worktree add -b <name> <name>` from the repo root), never by switching branches inside an existing worktree. Give the branch and its directory the same name (branch `fix-foo` lives in a directory named `fix-foo`).
+
 Scratch files go in a task-named subdir (`mktemp -d /tmp/<task>.XXXX`), never loose in `/tmp`.

@@ -1,5 +1,9 @@
 {
   "extensions": ["-builtin:mcp"],
+  "compaction": {
+    "reserveTokens": 40000,
+    "keepRecentTokens": 40000
+  },
   "packages": [
     "npm:pi-agent-roster",
     "npm:@mrclrchtr/supi-ask-user",
