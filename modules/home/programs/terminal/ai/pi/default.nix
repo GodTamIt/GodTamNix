@@ -84,12 +84,12 @@ in {
   config = mkIf cfg.enable {
     home = {
       # pi shells out to `npm` to install the packages declared in
-      # settings.json (into ~/.pi/agent/npm/). The nix-wrapped pi bundles its
-      # own node runtime but doesn't expose npm on PATH, so child_process.spawn
-      # fails with ENOENT — provide nodejs (which ships npm) for it to find.
+      # settings.json (into ~/.pi/agent/npm/). The nix-packaged pi is a
+      # standalone binary without npm, so child_process.spawn fails with ENOENT
+      # unless nodejs (which ships npm) is on PATH.
       packages = with pkgs; [
         nodejs
-        pi-coding-agent
+        pi
       ];
 
       # pi reads its global config from ~/.pi/agent/ (NOT ~/.config/), so these
