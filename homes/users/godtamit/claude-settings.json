@@ -3,6 +3,7 @@
     "commit": "",
     "pr": ""
   },
+  "autoCompactWindow": 850000,
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
