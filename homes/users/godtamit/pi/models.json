@@ -17,7 +17,7 @@
             "max": "max"
           },
           "input": ["text", "image"],
-          "contextWindow": 900000,
+          "contextWindow": 800000,
           "maxTokens": 128000,
           "compat": {
             "supportsOpenAIGrammarTools": true,
@@ -29,8 +29,8 @@
         }
       ],
       "modelOverrides": {
-        "gpt-6.2-sol": { "contextWindow": 900000 },
-        "gpt-6-luna": { "contextWindow": 900000 }
+        "gpt-6.2-sol": { "contextWindow": 800000 },
+        "gpt-6-luna": { "contextWindow": 800000 }
       }
     },
     "zro": {
