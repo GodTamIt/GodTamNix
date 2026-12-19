@@ -5,7 +5,7 @@ description: Use when the user asks to start or continue work in a dedicated Git
 
 # Worktree
 
-“Use worktree” creates one and iterates there. “…and merge” also lands it locally and cleans up. “…and push” also pushes the primary branch, never the task branch. Honor these whether asked up front or later, and resume the same worktree for follow-ups.
+“Use worktree” creates one and iterates there. “…and merge” also lands it locally and cleans up. “…and push” also pushes the primary branch, never the task branch. “Squash and merge” implies cleanup too: once it is merged and any requested push succeeds, remove the worktree and branch. Honor these whether asked up front or later, and resume the same worktree for follow-ups.
 
 ## Start
 

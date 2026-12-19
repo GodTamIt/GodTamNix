@@ -7,6 +7,7 @@ description: Use when the user asks to start or continue work in a dedicated Git
 
 - **“Use worktree”** creates a worktree and leaves it open for iteration. If there's no task yet, report the branch and path and stop.
 - **“Use worktree and merge”** also lands the finished task locally and cleans up.
+- **“Squash and merge”** implies cleanup too: once the task is merged and any requested push succeeds, remove the worktree and branch.
 - **“Use worktree and merge and push to main”** also pushes the primary branch, never the task branch.
 
 Honor merge and push requests given up front or later. When authorized up front, finish without asking again unless blocked. Resume the same worktree for follow-ups. If the task is already merged and the user asks to push, verify the outgoing commits and push the primary branch without recreating the worktree.
